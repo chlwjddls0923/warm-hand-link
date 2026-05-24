@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { HeartHandshake, Users, Baby, ArrowRight, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/")({
