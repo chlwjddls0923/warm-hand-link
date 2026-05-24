@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/worker/journals/new")({
-  component: NewJournal;
+  component: NewJournal,
 });
 
 function NewJournal() {

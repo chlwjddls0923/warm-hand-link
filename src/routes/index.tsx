@@ -21,6 +21,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/40 flex justify-center font-sans">
       <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-8 pb-6">
@@ -63,6 +64,7 @@ function Home() {
             title="복지사로 시작"
             description="오늘의 일지를 함께 기록해요"
             tone="primary"
+            onClick={() => navigate({ to: "/worker/journals" })}
           />
 
           <RoleCard
@@ -72,6 +74,7 @@ function Home() {
             tone="accent"
           />
         </section>
+
 
         {/* Footer note */}
         <footer className="mt-auto pt-6 text-center">
@@ -92,16 +95,19 @@ function RoleCard({
   title,
   description,
   tone,
+  onClick,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
   tone: "primary" | "accent";
+  onClick?: () => void;
 }) {
   const isPrimary = tone === "primary";
   return (
     <button
       type="button"
+      onClick={onClick}
       className={`group flex items-center gap-3 p-4 rounded-2xl transition-all active:scale-[0.98] text-left ${
         isPrimary
           ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)] hover:brightness-105"
