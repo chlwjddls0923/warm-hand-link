@@ -11,9 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ParentHomeRouteImport } from './routes/parent.home'
+import { Route as ParentReportQuarterRouteImport } from './routes/parent.report.$quarter'
 import { Route as WorkerJournalsIndexRouteImport } from './routes/worker.journals.index'
 import { Route as WorkerChildrenChildIdRouteImport } from './routes/worker.children.$childId'
-import { Route as ParentReportQuarterRouteImport } from './routes/parent.report.$quarter'
 import { Route as WorkerJournalsNewIndexRouteImport } from './routes/worker.journals.new.index'
 import { Route as WorkerJournalsNewVoiceRouteImport } from './routes/worker.journals.new.voice'
 import { Route as WorkerJournalsNewVoiceIndexRouteImport } from './routes/worker.journals.new.voice.index'
@@ -29,6 +29,11 @@ const ParentHomeRoute = ParentHomeRouteImport.update({
   path: '/parent/home',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentReportQuarterRoute = ParentReportQuarterRouteImport.update({
+  id: '/parent/report/$quarter',
+  path: '/parent/report/$quarter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkerJournalsIndexRoute = WorkerJournalsIndexRouteImport.update({
   id: '/worker/journals/',
   path: '/worker/journals/',
@@ -37,11 +42,6 @@ const WorkerJournalsIndexRoute = WorkerJournalsIndexRouteImport.update({
 const WorkerChildrenChildIdRoute = WorkerChildrenChildIdRouteImport.update({
   id: '/worker/children/$childId',
   path: '/worker/children/$childId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentReportQuarterRoute = ParentReportQuarterRouteImport.update({
-  id: '/parent/report/$quarter',
-  path: '/parent/report/$quarter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerJournalsNewIndexRoute = WorkerJournalsNewIndexRouteImport.update({
@@ -161,6 +161,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent/report/$quarter': {
+      id: '/parent/report/$quarter'
+      path: '/parent/report/$quarter'
+      fullPath: '/parent/report/$quarter'
+      preLoaderRoute: typeof ParentReportQuarterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/worker/journals/': {
       id: '/worker/journals/'
       path: '/worker/journals'
@@ -173,13 +180,6 @@ declare module '@tanstack/react-router' {
       path: '/worker/children/$childId'
       fullPath: '/worker/children/$childId'
       preLoaderRoute: typeof WorkerChildrenChildIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent/report/$quarter': {
-      id: '/parent/report/$quarter'
-      path: '/parent/report/$quarter'
-      fullPath: '/parent/report/$quarter'
-      preLoaderRoute: typeof ParentReportQuarterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/journals/new/': {
