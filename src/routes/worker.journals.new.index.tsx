@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export const Route = createFileRoute("/worker/journals/new")({
+export const Route = createFileRoute("/worker/journals/new/")({
   head: () => ({
     meta: [
       { title: "새 일지 작성 — 다온케어" },
