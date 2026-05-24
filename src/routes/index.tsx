@@ -68,7 +68,7 @@ function Home() {
           <RoleCard
             icon={<Baby className="w-6 h-6" />}
             title="보호자로 시작"
-            description="우리 아이에게 맞는 복지사를 찾아요"
+            description="자녀의 하루와 성장을 한눈에"
             tone="accent"
           />
         </section>
