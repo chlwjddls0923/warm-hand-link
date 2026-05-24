@@ -126,9 +126,9 @@ function VoiceJournal() {
               }`}
             >
               {recording ? (
-                <Square className="w-12 h-12 text-white fill-white" />
+                <Square className="w-12 h-12 text-primary-foreground fill-primary-foreground" />
               ) : (
-                <Mic className="w-14 h-14 text-white" strokeWidth={2.2} />
+                <Mic className="w-14 h-14 text-primary-foreground" strokeWidth={2.2} />
               )}
             </span>
           </button>
