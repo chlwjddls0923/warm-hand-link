@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, Mic, Pencil, ImagePlus } from "lucide-react";
+import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
@@ -16,17 +16,16 @@ export const Route = createFileRoute("/worker/journals/new/voice/result")({
 
 const CHILD_NAME = "이민준";
 const WORKER_NAME = "명은경 선생님";
-const TODAY = "2026년 5월 24일";
+const TODAY = "2026.05.24";
 const AUDIO_DURATION = "00:32";
 
 const DEFAULT_JOURNAL = `오늘 이민준이는 오전 미술 활동에서 색칠하기를 20분간 집중해서 완성했습니다. 평소보다 손의 떨림이 적었고, 끝까지 자리를 떠나지 않았어요.
 
 점심 식사는 평소보다 잘 먹었고, 새로운 반찬도 한 입 시도해 보았습니다.
 
-오후 산책 시간에는 또래 친구와 짧게 손을 잡으려는 시도가 있었어요. 처음 보는 행동이라 의미 있는 순간이었습니다.`;
+오후 산책 시간에는 또래 친구와 짧게 손을 잡으려는 시도가 있었어요.`;
 
-const DEFAULT_MEDICAL = `복약: 점심 식후 1회 (이상 없음)
-특이사항: 없음`;
+const DEFAULT_MEDICAL = "복약: 점심 식후 1회 (이상 없음) / 특이사항: 없음";
 
 const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에서 20분 집중! 또래와 손도 잡았어요 🌱`;
 
