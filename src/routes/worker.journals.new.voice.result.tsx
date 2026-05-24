@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, Mic, Pencil, ImagePlus } from "lucide-react";
+import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
@@ -16,17 +16,16 @@ export const Route = createFileRoute("/worker/journals/new/voice/result")({
 
 const CHILD_NAME = "이민준";
 const WORKER_NAME = "명은경 선생님";
-const TODAY = "2026년 5월 24일";
+const TODAY = "2026.05.24";
 const AUDIO_DURATION = "00:32";
 
 const DEFAULT_JOURNAL = `오늘 이민준이는 오전 미술 활동에서 색칠하기를 20분간 집중해서 완성했습니다. 평소보다 손의 떨림이 적었고, 끝까지 자리를 떠나지 않았어요.
 
 점심 식사는 평소보다 잘 먹었고, 새로운 반찬도 한 입 시도해 보았습니다.
 
-오후 산책 시간에는 또래 친구와 짧게 손을 잡으려는 시도가 있었어요. 처음 보는 행동이라 의미 있는 순간이었습니다.`;
+오후 산책 시간에는 또래 친구와 짧게 손을 잡으려는 시도가 있었어요.`;
 
-const DEFAULT_MEDICAL = `복약: 점심 식후 1회 (이상 없음)
-특이사항: 없음`;
+const DEFAULT_MEDICAL = "복약: 점심 식후 1회 (이상 없음) / 특이사항: 없음";
 
 const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에서 20분 집중! 또래와 손도 잡았어요 🌱`;
 
@@ -102,39 +101,24 @@ function VoiceResult() {
         </div>
 
         {/* Medical / Medication */}
-        <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3">
+        <div className="mt-4 rounded-2xl bg-medical border border-medical-border px-4 py-3">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-sm font-semibold text-amber-900">
+            <span className="text-sm font-semibold text-medical-foreground">
               🏥 의료·복약 정보
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-900 font-medium">
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-medical-border/35 text-medical-foreground font-medium">
               원문 그대로
             </span>
           </div>
-          <p className="text-[11px] text-amber-800/80 mb-2">
+          <p className="text-[11px] text-medical-foreground/80 mb-2">
             이 영역은 AI 변환 없이 입력 그대로 전송됩니다.
           </p>
           <textarea
             value={medical}
             onChange={(e) => setMedical(e.target.value)}
-            rows={3}
-            className="w-full rounded-xl bg-white border border-amber-200 px-3 py-2 text-sm text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-amber-300"
+            rows={2}
+            className="w-full rounded-xl bg-card border border-medical-border px-3 py-2 text-sm text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-medical-border/50"
           />
-        </div>
-
-        {/* Photo */}
-        <div className="mt-4 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => toast("사진 첨부 - 시뮬레이션")}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-border text-xs text-muted-foreground hover:border-primary/50 hover:text-primary transition-colors"
-          >
-            <ImagePlus className="w-4 h-4" />
-            사진 추가
-          </button>
-          <p className="text-[11px] text-muted-foreground leading-snug">
-            오늘의 순간을 함께 전달할 수 있어요
-          </p>
         </div>
 
         {/* Parent share toggle */}
@@ -155,11 +139,11 @@ function VoiceResult() {
               <p className="text-[11px] text-muted-foreground">
                 📱 보호자에게 전달될 미리보기
               </p>
-              <div className="bg-yellow-300/80 text-foreground text-[13px] leading-relaxed rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[90%]">
+              <div className="bg-preview-bubble text-foreground text-[13px] leading-relaxed rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[90%]">
                 {PARENT_PREVIEW}
               </div>
               <p className="text-[11px] text-muted-foreground pt-1">
-                📱 카카오톡 <span className="text-muted-foreground/70">(실패 시 SMS로 자동 대체)</span>
+                📱 카카오톡 <span className="text-muted-foreground/70">(실패 시 SMS 자동 대체)</span>
               </p>
             </div>
           )}
