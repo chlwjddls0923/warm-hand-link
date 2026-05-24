@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkerJournalsRouteImport } from './routes/worker.journals'
+import { Route as WorkerJournalsIndexRouteImport } from './routes/worker.journals.index'
 import { Route as WorkerJournalsNewRouteImport } from './routes/worker.journals.new'
 import { Route as WorkerChildrenChildIdRouteImport } from './routes/worker.children.$childId'
 import { Route as WorkerJournalsNewVoiceRouteImport } from './routes/worker.journals.new.voice'
@@ -20,9 +20,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerJournalsRoute = WorkerJournalsRouteImport.update({
-  id: '/worker/journals',
-  path: '/worker/journals',
+const WorkerJournalsIndexRoute = WorkerJournalsIndexRouteImport.update({
+  id: '/worker/journals/',
+  path: '/worker/journals/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerJournalsNewRoute = WorkerJournalsNewRouteImport.update({
@@ -43,54 +43,54 @@ const WorkerJournalsNewVoiceRoute = WorkerJournalsNewVoiceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/worker/journals': typeof WorkerJournalsRouteWithChildren
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/worker/journals/new': typeof WorkerJournalsNewRouteWithChildren
+  '/worker/journals/': typeof WorkerJournalsIndexRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/worker/journals': typeof WorkerJournalsRouteWithChildren
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/worker/journals/new': typeof WorkerJournalsNewRouteWithChildren
+  '/worker/journals': typeof WorkerJournalsIndexRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/worker/journals': typeof WorkerJournalsRouteWithChildren
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/worker/journals/new': typeof WorkerJournalsNewRouteWithChildren
+  '/worker/journals/': typeof WorkerJournalsIndexRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/worker/journals'
     | '/worker/children/$childId'
     | '/worker/journals/new'
+    | '/worker/journals/'
     | '/worker/journals/new/voice'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/worker/journals'
     | '/worker/children/$childId'
     | '/worker/journals/new'
+    | '/worker/journals'
     | '/worker/journals/new/voice'
   id:
     | '__root__'
     | '/'
-    | '/worker/journals'
     | '/worker/children/$childId'
     | '/worker/journals/new'
+    | '/worker/journals/'
     | '/worker/journals/new/voice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  WorkerJournalsRoute: typeof WorkerJournalsRouteWithChildren
   WorkerChildrenChildIdRoute: typeof WorkerChildrenChildIdRoute
+  WorkerJournalsIndexRoute: typeof WorkerJournalsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,11 +102,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/journals': {
-      id: '/worker/journals'
+    '/worker/journals/': {
+      id: '/worker/journals/'
       path: '/worker/journals'
-      fullPath: '/worker/journals'
-      preLoaderRoute: typeof WorkerJournalsRouteImport
+      fullPath: '/worker/journals/'
+      preLoaderRoute: typeof WorkerJournalsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/journals/new': {
@@ -133,33 +133,10 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface WorkerJournalsNewRouteChildren {
-  WorkerJournalsNewVoiceRoute: typeof WorkerJournalsNewVoiceRoute
-}
-
-const WorkerJournalsNewRouteChildren: WorkerJournalsNewRouteChildren = {
-  WorkerJournalsNewVoiceRoute: WorkerJournalsNewVoiceRoute,
-}
-
-const WorkerJournalsNewRouteWithChildren =
-  WorkerJournalsNewRoute._addFileChildren(WorkerJournalsNewRouteChildren)
-
-interface WorkerJournalsRouteChildren {
-  WorkerJournalsNewRoute: typeof WorkerJournalsNewRouteWithChildren
-}
-
-const WorkerJournalsRouteChildren: WorkerJournalsRouteChildren = {
-  WorkerJournalsNewRoute: WorkerJournalsNewRouteWithChildren,
-}
-
-const WorkerJournalsRouteWithChildren = WorkerJournalsRoute._addFileChildren(
-  WorkerJournalsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  WorkerJournalsRoute: WorkerJournalsRouteWithChildren,
   WorkerChildrenChildIdRoute: WorkerChildrenChildIdRoute,
+  WorkerJournalsIndexRoute: WorkerJournalsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

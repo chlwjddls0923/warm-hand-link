@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
-export const Route = createFileRoute("/worker/journals")({
+export const Route = createFileRoute("/worker/journals/")({
   head: () => ({
     meta: [
       { title: "일지 목록 — 다온케어" },
