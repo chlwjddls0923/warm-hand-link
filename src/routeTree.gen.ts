@@ -27,9 +27,9 @@ const WorkerJournalsIndexRoute = WorkerJournalsIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerJournalsNewRoute = WorkerJournalsNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => WorkerJournalsRoute,
+  id: '/worker/journals/new',
+  path: '/worker/journals/new',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerChildrenChildIdRoute = WorkerChildrenChildIdRouteImport.update({
   id: '/worker/children/$childId',
@@ -103,6 +103,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkerChildrenChildIdRoute: typeof WorkerChildrenChildIdRoute
+  WorkerJournalsNewRoute: typeof WorkerJournalsNewRouteWithChildren
   WorkerJournalsIndexRoute: typeof WorkerJournalsIndexRoute
 }
 
@@ -124,10 +125,10 @@ declare module '@tanstack/react-router' {
     }
     '/worker/journals/new': {
       id: '/worker/journals/new'
-      path: '/new'
+      path: '/worker/journals/new'
       fullPath: '/worker/journals/new'
       preLoaderRoute: typeof WorkerJournalsNewRouteImport
-      parentRoute: typeof WorkerJournalsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/worker/children/$childId': {
       id: '/worker/children/$childId'
@@ -153,21 +154,37 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface WorkerJournalsNewVoiceRouteChildren {
+  WorkerJournalsNewVoiceResultRoute: typeof WorkerJournalsNewVoiceResultRoute
+}
+
+const WorkerJournalsNewVoiceRouteChildren: WorkerJournalsNewVoiceRouteChildren =
+  {
+    WorkerJournalsNewVoiceResultRoute: WorkerJournalsNewVoiceResultRoute,
+  }
+
+const WorkerJournalsNewVoiceRouteWithChildren =
+  WorkerJournalsNewVoiceRoute._addFileChildren(
+    WorkerJournalsNewVoiceRouteChildren,
+  )
+
+interface WorkerJournalsNewRouteChildren {
+  WorkerJournalsNewVoiceRoute: typeof WorkerJournalsNewVoiceRouteWithChildren
+}
+
+const WorkerJournalsNewRouteChildren: WorkerJournalsNewRouteChildren = {
+  WorkerJournalsNewVoiceRoute: WorkerJournalsNewVoiceRouteWithChildren,
+}
+
+const WorkerJournalsNewRouteWithChildren =
+  WorkerJournalsNewRoute._addFileChildren(WorkerJournalsNewRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkerChildrenChildIdRoute: WorkerChildrenChildIdRoute,
+  WorkerJournalsNewRoute: WorkerJournalsNewRouteWithChildren,
   WorkerJournalsIndexRoute: WorkerJournalsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
