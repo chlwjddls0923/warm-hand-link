@@ -1,26 +1,174 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Mic, Video, ListChecks, ChevronLeft, ChevronRight } from "lucide-react";
+import { toast } from "sonner";
+import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export const Route = createFileRoute("/worker/journals/new")({
+  head: () => ({
+    meta: [
+      { title: "새 일지 작성 — 다온케어" },
+      { name: "description", content: "아동의 새 일지를 작성해보세요." },
+    ],
+  }),
   component: NewJournal,
 });
 
+type ChildOption = {
+  id: string;
+  name: string;
+  age: number;
+};
+
+const CHILDREN: ChildOption[] = [
+  { id: "minjun", name: "이민준", age: 7 },
+  { id: "seoa", name: "박서아", age: 5 },
+  { id: "doyun", name: "김도윤", age: 9 },
+  { id: "harin", name: "정하린", age: 6 },
+];
+
 function NewJournal() {
+  const navigate = useNavigate();
+  const [selectedChild, setSelectedChild] = useState<string>("minjun");
+
+  const selected = CHILDREN.find((c) => c.id === selectedChild)!;
+
+  const handleCardClick = (type: "voice" | "video" | "checklist") => {
+    if (type === "voice") {
+      navigate({ to: "/worker/journals/new/voice" });
+    } else {
+      toast("준비 중입니다", {
+        description: "곧 이용하실 수 있어요.",
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
-      <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm flex flex-col px-6 pt-8">
-        <Link
-          to="/worker/journals"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground"
-        >
-          <ArrowLeft className="w-4 h-4" /> 일지 목록
-        </Link>
-        <h1 className="mt-6 text-[22px] font-bold text-foreground">
-          새 일지 작성
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          이 화면은 곧 추가될 예정이에요.
-        </p>
+      <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-8 pb-6">
+        {/* Header */}
+        <header className="flex items-center gap-2">
+          <Link
+            to="/worker/journals"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-muted transition-colors"
+            aria-label="일지 목록으로 돌아가기"
+          >
+            <ChevronLeft className="w-5 h-5 text-muted-foreground" />
+          </Link>
+          <h1 className="text-[22px] font-bold text-foreground tracking-tight">
+            새 일지 작성
+          </h1>
+        </header>
+
+        {/* Section: 아동 선택 */}
+        <section className="mt-5">
+          <h2 className="text-[17px] font-semibold text-foreground">
+            어떤 아동의 일지인가요?
+          </h2>
+          <div className="mt-2.5">
+            <Select value={selectedChild} onValueChange={setSelectedChild}>
+              <SelectTrigger className="w-full h-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] px-4 text-[16px] focus:ring-1 focus:ring-primary">
+                <SelectValue placeholder="아동을 선택하세요">
+                  {selected.name} 만 {selected.age}세
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent className="rounded-2xl">
+                {CHILDREN.map((c) => (
+                  <SelectItem
+                    key={c.id}
+                    value={c.id}
+                    className="text-[16px] py-2.5 px-3 rounded-xl"
+                  >
+                    {c.name} 만 {c.age}세
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </section>
+
+        {/* Section: 기록 방식 선택 */}
+        <section className="mt-5">
+          <h2 className="text-[17px] font-semibold text-foreground">
+            어떻게 기록하시겠어요?
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+            편한 방식으로 남겨주세요. AI가 일지로 정리해드려요.
+          </p>
+
+          <div className="mt-4 flex flex-col gap-3">
+            {/* 음성으로 기록 */}
+            <button
+              type="button"
+              onClick={() => handleCardClick("voice")}
+              className="group relative flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-1">
+                <Mic className="w-6 h-6" />
+              </div>
+              <div className="flex-1 min-w-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[16px] font-semibold text-foreground">
+                    음성으로 기록
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                    가장 빠른 방법
+                  </span>
+                </div>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  말하면 자동으로 일지가 돼요
+                </p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0 transition-transform group-hover:translate-x-0.5" />
+            </button>
+
+            {/* 짧은 영상 */}
+            <button
+              type="button"
+              onClick={() => handleCardClick("video")}
+              className="group flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                <Video className="w-6 h-6" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-[16px] font-semibold text-foreground">
+                  짧은 영상
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  30초 영상으로 오늘을 남겨요
+                </p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0 transition-transform group-hover:translate-x-0.5" />
+            </button>
+
+            {/* 체크리스트 */}
+            <button
+              type="button"
+              onClick={() => handleCardClick("checklist")}
+              className="group flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                <ListChecks className="w-6 h-6" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-[16px] font-semibold text-foreground">
+                  체크리스트
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  항목 선택만으로 빠르게
+                </p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0 transition-transform group-hover:translate-x-0.5" />
+            </button>
+          </div>
+        </section>
       </main>
     </div>
   );
