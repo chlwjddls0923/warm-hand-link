@@ -72,6 +72,7 @@ function Home() {
             title="보호자로 시작"
             description="자녀의 하루와 성장을 한눈에"
             tone="accent"
+            onClick={() => navigate({ to: "/parent/home" })}
           />
         </section>
 
