@@ -39,7 +39,9 @@ function VoiceResult() {
     toast.success(
       isPublic ? "저장 완료! 보호자에게 전달되었어요" : "저장 완료!"
     );
-    navigate({ to: "/worker/journals" });
+    setTimeout(() => {
+      navigate({ to: "/worker/journals" });
+    }, 1500);
   };
 
   return (
