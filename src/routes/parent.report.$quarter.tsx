@@ -134,15 +134,15 @@ function QuarterReport() {
                 <BarChart data={activityData} margin={{ top: 24, right: 8, bottom: 0, left: 0 }}>
                   <defs>
                     <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1} />
-                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.55} />
+                      <stop offset="0%" stopColor="var(--primary)" stopOpacity={1} />
+                      <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.55} />
                     </linearGradient>
                   </defs>
                   <XAxis
                     dataKey="month"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 13, fill: "hsl(var(--muted-foreground))" }}
+                    tick={{ fontSize: 13, fill: "var(--muted-foreground)" }}
                   />
                   <YAxis hide domain={[0, 24]} />
                   <Bar dataKey="hours" radius={[12, 12, 4, 4]} barSize={36}>
@@ -153,7 +153,7 @@ function QuarterReport() {
                       dataKey="hours"
                       position="top"
                       formatter={(v: number) => `${v}h`}
-                      style={{ fontSize: 13, fontWeight: 600, fill: "hsl(var(--primary))" }}
+                      style={{ fontSize: 13, fontWeight: 600, fill: "var(--primary)" }}
                     />
                   </Bar>
                 </BarChart>
