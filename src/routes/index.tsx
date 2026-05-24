@@ -88,13 +88,11 @@ function Home() {
 }
 
 function RoleCard({
-  to,
   icon,
   title,
   description,
   tone,
 }: {
-  to: string;
   icon: React.ReactNode;
   title: string;
   description: string;
@@ -102,9 +100,9 @@ function RoleCard({
 }) {
   const isPrimary = tone === "primary";
   return (
-    <Link
-      to={to}
-      className={`group flex items-center gap-4 p-5 rounded-2xl transition-all active:scale-[0.98] ${
+    <button
+      type="button"
+      className={`group flex items-center gap-4 p-5 rounded-2xl transition-all active:scale-[0.98] text-left ${
         isPrimary
           ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)] hover:brightness-105"
           : "bg-card text-card-foreground border border-border shadow-[var(--shadow-card)] hover:border-primary/40"
@@ -132,6 +130,6 @@ function RoleCard({
           isPrimary ? "text-primary-foreground/90" : "text-muted-foreground"
         }`}
       />
-    </Link>
+    </button>
   );
 }
