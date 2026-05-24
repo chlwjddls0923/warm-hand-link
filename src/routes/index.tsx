@@ -61,7 +61,7 @@ function Home() {
           <RoleCard
             icon={<Users className="w-6 h-6" />}
             title="복지사로 시작"
-            description="돌봄이 필요한 아이와 만나보세요"
+            description="오늘의 일지를 함께 기록해요"
             tone="primary"
           />
 
