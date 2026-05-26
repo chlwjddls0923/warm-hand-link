@@ -178,11 +178,11 @@ function QuarterReport() {
               작은 시작들이 모여 큰 변화가 됐어요.
             </p>
 
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-1.5">
               {firsts.map((f) => (
                 <li
                   key={f.title}
-                  className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-soft)] flex gap-3"
+                  className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-soft)] flex gap-3"
                 >
                   <div className="w-9 h-9 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-5 h-5" />
