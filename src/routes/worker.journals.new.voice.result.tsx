@@ -108,7 +108,7 @@ function VoiceResult() {
         </div>
 
         {/* Safety Info — preserve original */}
-        <div className="mt-4 rounded-2xl bg-medical border border-medical-border px-4 py-3.5">
+        <div className="mt-3 rounded-2xl bg-medical border border-medical-border px-4 py-3">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-sm font-semibold text-medical-foreground">
               🛡️ 안전 정보 — 원문 보존
