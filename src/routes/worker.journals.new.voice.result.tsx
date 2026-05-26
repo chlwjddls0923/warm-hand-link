@@ -126,7 +126,7 @@ function VoiceResult() {
           </p>
 
           {/* Sub-field 1: Medication (low) */}
-          <div className="rounded-xl bg-card border-l-4 border-l-primary border border-border/60 px-3 py-2.5 mb-2">
+          <div className="rounded-xl bg-card border-l-4 border-l-primary border border-border/60 px-3 py-2 mb-1.5">
             <label className="block text-[12px] font-semibold text-foreground mb-1.5">
               💊 복약 (시간·횟수)
             </label>
