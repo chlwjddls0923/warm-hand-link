@@ -139,7 +139,7 @@ function VoiceResult() {
           </div>
 
           {/* Sub-field 2: Notes (medium) */}
-          <div className="rounded-xl bg-medical/60 border-l-4 border-l-medical-border border border-medical-border/40 px-3 py-2.5 mb-2">
+          <div className="rounded-xl bg-medical/60 border-l-4 border-l-medical-border border border-medical-border/40 px-3 py-2 mb-1.5">
             <label className="block text-[12px] font-semibold text-medical-foreground mb-1.5">
               ⚠️ 특이사항
             </label>
