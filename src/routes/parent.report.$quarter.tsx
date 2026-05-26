@@ -255,7 +255,7 @@ function QuarterReport() {
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-soft)]"
+                  className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-soft)]"
                 >
                   <p className="text-[12.5px] text-muted-foreground">
                     {s.label}
