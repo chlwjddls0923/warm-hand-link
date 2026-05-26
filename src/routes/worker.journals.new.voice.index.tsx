@@ -149,7 +149,7 @@ function VoiceJournal() {
               마쳤어요. 점심은 평소보다 잘 먹었고, 산책 시간에 또래 친구와
               손을 잡으려 했어요."
             </p>
-          </<div>
+          </div>
 
           {/* Medical / medication guidance */}
           <div className="rounded-2xl bg-[#f9f6f0] border border-[#e8e0d4] px-4 py-3">
