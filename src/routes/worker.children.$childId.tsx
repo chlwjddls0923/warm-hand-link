@@ -129,9 +129,9 @@ function ChildDetail() {
           </button>
         </header>
 
-        <div className="flex flex-col gap-4 px-5 mt-2">
+        <div className="flex flex-col gap-3 px-5 mt-2">
           {/* Profile card */}
-          <section className="rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center gap-4">
+          <section className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)] flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-primary-soft text-primary flex items-center justify-center text-[26px] font-bold shrink-0">
               {child.name.charAt(0)}
             </div>
@@ -154,7 +154,7 @@ function ChildDetail() {
           <button
             type="button"
             onClick={() => toast("일지 상세 화면 — 준비 중")}
-            className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)] flex items-center gap-3 text-left active:scale-[0.99]"
+            className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-card)] flex items-center gap-3 text-left active:scale-[0.99]"
           >
             <div className="flex-1 min-w-0">
               <div className="text-[13px] font-semibold text-primary">📝 가장 최근 일지</div>
