@@ -55,20 +55,20 @@ function ParentHome() {
           </button>
         </header>
 
-        <div className="flex-1 flex flex-col gap-4 px-5">
+        <div className="flex-1 flex flex-col gap-3 px-5">
           {/* Greeting card */}
-          <section className="rounded-2xl bg-warm border border-border/60 p-5 shadow-[var(--shadow-soft)]">
+          <section className="rounded-2xl bg-warm border border-border/60 p-4 shadow-[var(--shadow-soft)]">
             <p className="text-[18px] leading-snug font-semibold text-foreground">
               오늘도 좋은 하루 보내고 계신가요? 🌿
             </p>
-            <p className="text-[15px] text-muted-foreground mt-1.5">
+            <p className="text-[15px] text-muted-foreground mt-1">
               지호의 오늘이 도착했어요.
             </p>
           </section>
 
           {/* Today's one-line */}
-          <section className="rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-card)]">
-            <div className="flex items-center justify-between mb-3">
+          <section className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)]">
+            <div className="flex items-center justify-between mb-2">
               <span className="text-[14px] font-semibold text-primary">
                 📬 오늘 받은 한 줄
               </span>
@@ -91,7 +91,7 @@ function ParentHome() {
 
             <button
               type="button"
-              className="mt-4 text-[14px] text-primary font-semibold flex items-center gap-1 hover:underline"
+              className="mt-3 text-[14px] text-primary font-semibold flex items-center gap-1 hover:underline"
             >
               오늘 일지 자세히 보기
               <ArrowRight className="w-4 h-4" />
