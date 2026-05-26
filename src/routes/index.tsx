@@ -24,9 +24,9 @@ function Home() {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/40 flex justify-center font-sans">
-      <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-8 pb-6">
+      <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-6 pb-6">
         {/* Brand */}
-        <header className="flex items-center gap-2 mb-6">
+        <header className="flex items-center gap-2 mb-4">
           <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-[var(--shadow-soft)]">
             <HeartHandshake className="w-5 h-5 text-primary-foreground" strokeWidth={2.4} />
           </div>
@@ -36,8 +36,8 @@ function Home() {
         </header>
 
         {/* Hero */}
-        <section className="mb-5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-primary text-sm font-medium mb-3">
+        <section className="mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-primary text-sm font-medium mb-2">
             <ShieldCheck className="w-3.5 h-3.5" />
             검증된 돌봄 파트너
           </div>
@@ -46,7 +46,7 @@ function Home() {
             <br />
             <span className="text-primary">함께 돌봅니다</span>
           </h1>
-          <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">
+          <p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">
             장애 아동을 돌보는 복지사와 보호자를
             <br />
             따뜻하게 연결해 드려요.
@@ -54,8 +54,8 @@ function Home() {
         </section>
 
         {/* Role selection */}
-        <section className="flex flex-col gap-3">
-          <p className="text-sm font-medium text-muted-foreground">
+        <section className="flex flex-col gap-2">
+          <p className="text-sm font-medium text-muted-foreground mb-1">
             어떻게 시작하시겠어요?
           </p>
 
@@ -109,7 +109,7 @@ function RoleCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex items-center gap-3 p-4 rounded-2xl transition-all active:scale-[0.98] text-left ${
+      className={`group flex items-center gap-3 p-3 rounded-2xl transition-all active:scale-[0.98] text-left ${
         isPrimary
           ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)] hover:brightness-105"
           : "bg-card text-card-foreground border border-border shadow-[var(--shadow-card)] hover:border-primary/40"

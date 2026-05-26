@@ -51,7 +51,7 @@ function NewJournal() {
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
-      <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-8 pb-6">
+      <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-6 pb-6">
         {/* Header */}
         <header className="flex items-center gap-2">
           <Link
@@ -67,11 +67,12 @@ function NewJournal() {
         </header>
 
         {/* Section: 아동 선택 */}
-        <section className="mt-5">
+        <section className="mt-4">
           <h2 className="text-[17px] font-semibold text-foreground">
             어떤 아동의 일지인가요?
           </h2>
-          <div className="mt-2.5">
+          <div className="mt-2">
+
             <Select value={selectedChild} onValueChange={setSelectedChild}>
               <SelectTrigger className="w-full h-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] px-4 text-[16px] focus:ring-1 focus:ring-primary">
                 <SelectValue placeholder="아동을 선택하세요">
@@ -94,7 +95,7 @@ function NewJournal() {
         </section>
 
         {/* Section: 기록 방식 선택 */}
-        <section className="mt-5">
+        <section className="mt-4">
           <h2 className="text-[17px] font-semibold text-foreground">
             어떻게 기록하시겠어요?
           </h2>
@@ -102,12 +103,12 @@ function NewJournal() {
             편한 방식으로 남겨주세요. AI가 일지로 정리해드려요.
           </p>
 
-          <div className="mt-4 flex flex-col gap-3">
+          <div className="mt-3 flex flex-col gap-2">
             {/* 음성으로 기록 */}
             <button
               type="button"
               onClick={() => handleCardClick("voice")}
-              className="group relative flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+              className="group relative flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-1">
                 <Mic className="w-6 h-6" />
@@ -132,7 +133,8 @@ function NewJournal() {
             <button
               type="button"
               onClick={() => handleCardClick("video")}
-              className="group flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+              className="group flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
                 <Video className="w-6 h-6" />
@@ -152,7 +154,7 @@ function NewJournal() {
             <button
               type="button"
               onClick={() => handleCardClick("checklist")}
-              className="group flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+              className="group flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
                 <ListChecks className="w-6 h-6" />

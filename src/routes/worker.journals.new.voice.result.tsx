@@ -69,7 +69,7 @@ function VoiceResult() {
         </div>
 
         {/* Meta card */}
-        <div className="mt-4 rounded-2xl bg-warm/50 border border-border/60 px-4 py-3 text-[12px] text-muted-foreground space-y-1">
+        <div className="mt-3 rounded-2xl bg-warm/50 border border-border/60 px-4 py-3 text-[12px] text-muted-foreground space-y-1">
           <div className="flex justify-between">
             <span>작성일</span>
             <span className="text-foreground">{TODAY}</span>
@@ -91,7 +91,8 @@ function VoiceResult() {
         </div>
 
         {/* Journal content */}
-        <div className="mt-5">
+        <div className="mt-4">
+
           <div className="flex items-center justify-between mb-2">
             <label className="text-sm font-semibold text-foreground">
               📝 일지 내용
@@ -107,7 +108,7 @@ function VoiceResult() {
         </div>
 
         {/* Safety Info — preserve original */}
-        <div className="mt-4 rounded-2xl bg-medical border border-medical-border px-4 py-3.5">
+        <div className="mt-3 rounded-2xl bg-medical border border-medical-border px-4 py-3">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-sm font-semibold text-medical-foreground">
               🛡️ 안전 정보 — 원문 보존
@@ -125,7 +126,7 @@ function VoiceResult() {
           </p>
 
           {/* Sub-field 1: Medication (low) */}
-          <div className="rounded-xl bg-card border-l-4 border-l-primary border border-border/60 px-3 py-2.5 mb-2">
+          <div className="rounded-xl bg-card border-l-4 border-l-primary border border-border/60 px-3 py-2 mb-1.5">
             <label className="block text-[12px] font-semibold text-foreground mb-1.5">
               💊 복약 (시간·횟수)
             </label>
@@ -138,7 +139,7 @@ function VoiceResult() {
           </div>
 
           {/* Sub-field 2: Notes (medium) */}
-          <div className="rounded-xl bg-medical/60 border-l-4 border-l-medical-border border border-medical-border/40 px-3 py-2.5 mb-2">
+          <div className="rounded-xl bg-medical/60 border-l-4 border-l-medical-border border border-medical-border/40 px-3 py-2 mb-1.5">
             <label className="block text-[12px] font-semibold text-medical-foreground mb-1.5">
               ⚠️ 특이사항
             </label>
@@ -151,7 +152,7 @@ function VoiceResult() {
           </div>
 
           {/* Sub-field 3: Emergency (high) */}
-          <div className="rounded-xl bg-destructive/5 border-l-4 border-l-destructive/70 border border-destructive/20 px-3 py-2.5">
+          <div className="rounded-xl bg-destructive/5 border-l-4 border-l-destructive/70 border border-destructive/20 px-3 py-2">
             <label className="block text-[12px] font-semibold text-destructive mb-1.5">
               🆘 응급 대응 가이드
             </label>
@@ -166,7 +167,7 @@ function VoiceResult() {
 
 
         {/* Parent share toggle */}
-        <div className="mt-5 rounded-2xl bg-primary-soft/30 border border-primary/20 px-4 py-3.5">
+        <div className="mt-4 rounded-2xl bg-primary-soft/30 border border-primary/20 px-4 py-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-foreground">
               보호자에게 공개
@@ -196,7 +197,7 @@ function VoiceResult() {
         </div>
 
         {/* Actions */}
-        <div className="mt-6 flex items-center gap-2">
+        <div className="mt-4 flex items-center gap-2">
           <button
             type="button"
             onClick={() => toast("임시저장 되었어요")}

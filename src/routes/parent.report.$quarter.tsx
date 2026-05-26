@@ -93,7 +93,7 @@ function QuarterReport() {
           </button>
         </header>
 
-        <div className="flex flex-col gap-4 px-5 pt-5">
+        <div className="flex flex-col gap-4 px-5 pt-4">
           {/* Cover */}
           <section className="rounded-3xl bg-gradient-to-br from-warm via-primary-soft to-primary/85 text-foreground px-5 py-4 shadow-[var(--shadow-card)] relative overflow-hidden">
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary/15 blur-2xl" />
@@ -118,7 +118,7 @@ function QuarterReport() {
           </section>
 
           {/* Activity bar chart */}
-          <section className="rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-card)]">
+          <section className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)]">
             <div className="text-[12px] font-semibold text-primary mb-1">
               📈 활동 참여도
             </div>
@@ -129,7 +129,7 @@ function QuarterReport() {
               이번 분기 동안 점점 더 오래 머물 수 있게 됐어요.
             </p>
 
-            <div className="h-48 mt-4 -ml-2">
+            <div className="h-44 mt-3 -ml-2">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={activityData} margin={{ top: 24, right: 8, bottom: 0, left: 0 }}>
                   <defs>
@@ -250,11 +250,12 @@ function QuarterReport() {
               숫자로 보는 3개월
             </h3>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
+
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-soft)]"
+                  className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-soft)]"
                 >
                   <p className="text-[12.5px] text-muted-foreground">
                     {s.label}
@@ -273,21 +274,21 @@ function QuarterReport() {
           </section>
 
           {/* Teacher letter */}
-          <section className="rounded-3xl bg-warm border border-border/70 p-6 shadow-[var(--shadow-soft)] relative">
+          <section className="rounded-3xl bg-warm border border-border/70 p-5 shadow-[var(--shadow-soft)] relative">
             <div className="text-[12px] font-semibold text-primary mb-2">
               💬 선생님의 메시지
             </div>
-            <p className="text-[16px] font-semibold text-foreground mb-3">
+            <p className="text-[16px] font-semibold text-foreground mb-2">
               지호 어머님께,
             </p>
-            <p className="text-[15px] leading-[1.75] text-foreground/85 whitespace-pre-line">
+            <p className="text-[15px] leading-[1.7] text-foreground/85 whitespace-pre-line">
               {`이번 분기 동안 지호가 보여준 변화가 정말 인상 깊었어요. 특히 5월 중순부터 또래 친구에게 먼저 다가가려는 모습이 자주 보였습니다.
 
 작은 시도들이 쌓여 큰 변화가 되고 있어요. 다음 분기에는 함께 산책 그룹 활동도 시도해 볼 예정입니다.
 
 항상 응원해 주셔서 감사합니다.`}
             </p>
-            <div className="mt-5 text-right">
+            <div className="mt-4 text-right">
               <p className="text-[14px] font-semibold text-foreground">
                 — 명은경 선생님
               </p>
@@ -298,8 +299,8 @@ function QuarterReport() {
           </section>
 
           {/* Actions */}
-          <section className="flex flex-col gap-2.5 mt-1">
-            <div className="grid grid-cols-2 gap-2.5">
+          <section className="flex flex-col gap-2 mt-0">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => toast.success("PDF로 저장했어요")}
@@ -317,7 +318,7 @@ function QuarterReport() {
                 면담 때 가져가기
               </button>
             </div>
-            <p className="text-[12px] text-muted-foreground text-center leading-relaxed mt-2 px-2">
+            <p className="text-[12px] text-muted-foreground text-center leading-relaxed mt-1 px-2">
               이 리포트는 지호의 3개월간 명은경 선생님이 기록한
               <br />
               <span className="font-semibold text-foreground/70">76개의 일지</span>를 바탕으로 자동 생성되었어요.
