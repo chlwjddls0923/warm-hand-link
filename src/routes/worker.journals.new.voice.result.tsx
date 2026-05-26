@@ -152,7 +152,7 @@ function VoiceResult() {
           </div>
 
           {/* Sub-field 3: Emergency (high) */}
-          <div className="rounded-xl bg-destructive/5 border-l-4 border-l-destructive/70 border border-destructive/20 px-3 py-2.5">
+          <div className="rounded-xl bg-destructive/5 border-l-4 border-l-destructive/70 border border-destructive/20 px-3 py-2">
             <label className="block text-[12px] font-semibold text-destructive mb-1.5">
               🆘 응급 대응 가이드
             </label>
