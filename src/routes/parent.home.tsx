@@ -1,14 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
-  HeartHandshake,
   Bell,
   Home,
   BookOpen,
   BarChart3,
   Settings,
   ArrowRight,
+  ArrowLeft,
   Sparkles,
   PenLine,
+  Repeat,
 } from "lucide-react";
 import { toast } from "sonner";
 
