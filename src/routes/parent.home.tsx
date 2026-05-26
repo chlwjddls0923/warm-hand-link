@@ -197,6 +197,13 @@ function ParentHome() {
           </button>
         </div>
 
+        {/* Demo notice */}
+        <div className="px-5 pb-2 text-center">
+          <p className="text-[11px] text-muted-foreground">
+            💡 '역할 전환' 메뉴는 시연용으로, 실제 서비스에는 포함되지 않습니다
+          </p>
+        </div>
+
         {/* Bottom tab bar */}
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-background/95 backdrop-blur border-t border-border flex items-stretch h-16 px-1">
           <TabItem icon={<Home className="w-5 h-5" />} label="홈" active />
