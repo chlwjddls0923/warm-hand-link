@@ -138,15 +138,31 @@ function VoiceJournal() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-warm/60 border border-border/60 px-4 py-3">
-          <p className="text-xs font-semibold text-foreground/80">
-            💡 이런 식으로 말씀해 주세요
-          </p>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
-            "오전에 미술 활동을 했고, 색칠하기를 20분 집중해서 끝까지 마쳤어요.
-            점심은 평소보다 잘 먹었고, 산책 시간에 또래 친구와 손을 잡으려
-            했어요."
-          </p>
+        <div className="space-y-2.5">
+          {/* General journal example */}
+          <div className="rounded-2xl bg-warm/60 border border-border/60 px-4 py-3">
+            <p className="text-xs font-semibold text-foreground/80">
+              💡 이런 식으로 말씀해 주세요
+            </p>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
+              "오전에 미술 활동을 했고, 색칠하기를 20분 집중해서 끝까지
+              마쳤어요. 점심은 평소보다 잘 먹었고, 산책 시간에 또래 친구와
+              손을 잡으려 했어요."
+            </p>
+          </div>
+
+          {/* Medical / medication guidance */}
+          <div className="rounded-2xl bg-[#f9f6f0] border border-[#e8e0d4] px-4 py-3">
+            <p className="text-[12px] font-semibold text-foreground/90 flex items-center gap-1.5">
+              <span>💊</span>
+              의료·복약 메모는 따로 말씀해 주세요
+            </p>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted-foreground">
+              예) '복약 점심 식후 1회', '특이사항 없음'처럼 명확하게
+              말씀하시면, AI가 자동으로 분리해서 원문 그대로 보호자에게
+              전달합니다.
+            </p>
+          </div>
         </div>
       </main>
     </div>
