@@ -76,7 +76,7 @@ function WorkerJournals() {
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
       <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col pb-24">
         {/* Header */}
-        <header className="px-5 pt-5 pb-4">
+        <header className="px-5 pt-5 pb-3">
           <div className="flex items-center gap-3">
             <Link
               to="/"
@@ -95,7 +95,7 @@ function WorkerJournals() {
         </header>
 
         {/* Search */}
-        <div className="px-6">
+        <div className="px-5">
           <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)]">
             <Search className="w-5 h-5 text-muted-foreground shrink-0" />
             <input
@@ -108,7 +108,8 @@ function WorkerJournals() {
         </div>
 
         {/* List */}
-        <section className="px-6 mt-5 flex flex-col gap-3">
+        <section className="px-5 mt-4 flex flex-col gap-2">
+
           <p className="text-sm font-medium text-muted-foreground">
             담당 아동 {filtered.length}명
           </p>
