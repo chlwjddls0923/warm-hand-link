@@ -11,7 +11,7 @@ import {
   PenLine,
   ArrowLeftRight,
 } from "lucide-react";
-import { toast } from "sonner";
+import { CATEGORY_META, useMyNote } from "@/lib/parent-note-store";
 
 export const Route = createFileRoute("/parent/home")({
   head: () => ({
