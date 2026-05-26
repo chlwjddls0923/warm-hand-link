@@ -11,6 +11,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
 
 export const Route = createFileRoute("/worker/journals/")({
   head: () => ({
