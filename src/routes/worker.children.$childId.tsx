@@ -235,7 +235,7 @@ function ChildDetail() {
 
 function StatBox({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-card border border-border p-3.5 shadow-[var(--shadow-soft)]">
+    <div className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-soft)]">
       <div className="text-[12px] text-muted-foreground">{label}</div>
       <div className="text-[18px] font-bold text-foreground mt-0.5">{value}</div>
     </div>
