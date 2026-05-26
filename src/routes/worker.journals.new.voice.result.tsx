@@ -106,26 +106,64 @@ function VoiceResult() {
           />
         </div>
 
-        {/* Medical / Medication */}
-        <div className="mt-4 rounded-2xl bg-medical border border-medical-border px-4 py-3">
-          <div className="flex items-center justify-between mb-1">
+        {/* Safety Info — preserve original */}
+        <div className="mt-4 rounded-2xl bg-medical border border-medical-border px-4 py-3.5">
+          <div className="flex items-center justify-between mb-1.5">
             <span className="text-sm font-semibold text-medical-foreground">
-              🏥 의료·복약 정보
+              🛡️ 안전 정보 — 원문 보존
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-medical-border/35 text-medical-foreground font-medium">
-              원문 그대로
+              AI 변환 안 함
             </span>
           </div>
-          <p className="text-[11px] text-medical-foreground/80 mb-2">
-            이 영역은 AI 변환 없이 입력 그대로 전송됩니다.
+          <p className="text-[12px] font-semibold text-medical-foreground mb-1">
+            안전을 위해 원문 그대로 보존됩니다
           </p>
-          <textarea
-            value={medical}
-            onChange={(e) => setMedical(e.target.value)}
-            rows={2}
-            className="w-full rounded-xl bg-card border border-medical-border px-3 py-2 text-sm text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-medical-border/50"
-          />
+          <p className="text-[11px] text-medical-foreground/80 leading-relaxed mb-3">
+            의료 정보는 AI 요약 과정에서 오해가 생기면 위험할 수 있어,
+            {" "}{WORKER_NAME}이 입력한 원문을 그대로 보호자에게 전달합니다.
+          </p>
+
+          {/* Sub-field 1: Medication (low) */}
+          <div className="rounded-xl bg-card border-l-4 border-l-primary border border-border/60 px-3 py-2.5 mb-2">
+            <label className="block text-[12px] font-semibold text-foreground mb-1.5">
+              💊 복약 (시간·횟수)
+            </label>
+            <textarea
+              value={medication}
+              onChange={(e) => setMedication(e.target.value)}
+              rows={1}
+              className="w-full bg-transparent text-sm text-foreground resize-none focus:outline-none"
+            />
+          </div>
+
+          {/* Sub-field 2: Notes (medium) */}
+          <div className="rounded-xl bg-medical/60 border-l-4 border-l-medical-border border border-medical-border/40 px-3 py-2.5 mb-2">
+            <label className="block text-[12px] font-semibold text-medical-foreground mb-1.5">
+              ⚠️ 특이사항
+            </label>
+            <textarea
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              rows={1}
+              className="w-full bg-transparent text-sm text-foreground resize-none focus:outline-none"
+            />
+          </div>
+
+          {/* Sub-field 3: Emergency (high) */}
+          <div className="rounded-xl bg-destructive/5 border-l-4 border-l-destructive/70 border border-destructive/20 px-3 py-2.5">
+            <label className="block text-[12px] font-semibold text-destructive mb-1.5">
+              🆘 응급 대응 가이드
+            </label>
+            <textarea
+              value={emergency}
+              onChange={(e) => setEmergency(e.target.value)}
+              rows={2}
+              className="w-full bg-transparent text-sm text-foreground resize-none focus:outline-none"
+            />
+          </div>
         </div>
+
 
         {/* Parent share toggle */}
         <div className="mt-5 rounded-2xl bg-primary-soft/30 border border-primary/20 px-4 py-3.5">
