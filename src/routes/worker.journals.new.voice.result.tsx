@@ -25,7 +25,9 @@ const DEFAULT_JOURNAL = `오늘 이민준이는 오전 미술 활동에서 색�
 
 오후 산책 시간에는 또래 친구와 짧게 손을 잡으려는 시도가 있었어요.`;
 
-const DEFAULT_MEDICAL = "복약: 점심 식후 1회 (이상 없음) / 특이사항: 없음";
+const DEFAULT_MEDICATION = "점심 식후 1회 — 14:00 복용 확인";
+const DEFAULT_NOTES = "없음";
+const DEFAULT_EMERGENCY = "발작 시 측위 자세 유지, 보호자에게 즉시 연락";
 
 const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에서 20분 집중! 또래와 손도 잡았어요 🌱`;
 
