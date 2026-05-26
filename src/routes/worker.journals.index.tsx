@@ -124,7 +124,7 @@ function WorkerJournals() {
                   params: { childId: c.id },
                 })
               }
-              className="group flex items-center gap-3 p-4 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
+              className="group flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0 font-bold text-[16px]">
                 {c.name.charAt(0)}
