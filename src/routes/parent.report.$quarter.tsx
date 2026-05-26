@@ -93,7 +93,7 @@ function QuarterReport() {
           </button>
         </header>
 
-        <div className="flex flex-col gap-4 px-5 pt-5">
+        <div className="flex flex-col gap-4 px-5 pt-4">
           {/* Cover */}
           <section className="rounded-3xl bg-gradient-to-br from-warm via-primary-soft to-primary/85 text-foreground px-5 py-4 shadow-[var(--shadow-card)] relative overflow-hidden">
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary/15 blur-2xl" />
