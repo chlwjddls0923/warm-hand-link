@@ -299,8 +299,8 @@ function QuarterReport() {
           </section>
 
           {/* Actions */}
-          <section className="flex flex-col gap-2.5 mt-1">
-            <div className="grid grid-cols-2 gap-2.5">
+          <section className="flex flex-col gap-2 mt-0">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => toast.success("PDF로 저장했어요")}
@@ -318,7 +318,7 @@ function QuarterReport() {
                 면담 때 가져가기
               </button>
             </div>
-            <p className="text-[12px] text-muted-foreground text-center leading-relaxed mt-2 px-2">
+            <p className="text-[12px] text-muted-foreground text-center leading-relaxed mt-1 px-2">
               이 리포트는 지호의 3개월간 명은경 선생님이 기록한
               <br />
               <span className="font-semibold text-foreground/70">76개의 일지</span>를 바탕으로 자동 생성되었어요.
