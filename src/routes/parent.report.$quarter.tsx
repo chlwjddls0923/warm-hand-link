@@ -93,7 +93,7 @@ function QuarterReport() {
           </button>
         </header>
 
-        <div className="flex flex-col gap-6 px-5 pt-5">
+        <div className="flex flex-col gap-4 px-5 pt-5">
           {/* Cover */}
           <section className="rounded-3xl bg-gradient-to-br from-warm via-primary-soft to-primary/85 text-foreground px-5 py-4 shadow-[var(--shadow-card)] relative overflow-hidden">
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary/15 blur-2xl" />
@@ -174,15 +174,15 @@ function QuarterReport() {
             <h3 className="text-[18px] font-bold text-foreground leading-snug px-1">
               이번 분기에 처음 한 일들
             </h3>
-            <p className="text-[13.5px] text-muted-foreground mt-1 mb-3 px-1">
+            <p className="text-[13.5px] text-muted-foreground mt-1 mb-2 px-1">
               작은 시작들이 모여 큰 변화가 됐어요.
             </p>
 
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-1.5">
               {firsts.map((f) => (
                 <li
                   key={f.title}
-                  className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-soft)] flex gap-3"
+                  className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-soft)] flex gap-3"
                 >
                   <div className="w-9 h-9 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-5 h-5" />
@@ -211,7 +211,7 @@ function QuarterReport() {
             <h3 className="text-[18px] font-bold text-foreground leading-snug px-1">
               이번 분기의 빛나는 순간
             </h3>
-            <p className="text-[13.5px] text-muted-foreground mt-1 mb-3 px-1">
+            <p className="text-[13.5px] text-muted-foreground mt-1 mb-2 px-1">
               선생님이 골라주신 3가지 장면
             </p>
 
@@ -246,7 +246,7 @@ function QuarterReport() {
             <div className="text-[12px] font-semibold text-primary mb-1 px-1">
               📊 작은 변화들
             </div>
-            <h3 className="text-[18px] font-bold text-foreground leading-snug px-1 mb-3">
+            <h3 className="text-[18px] font-bold text-foreground leading-snug px-1 mb-2">
               숫자로 보는 3개월
             </h3>
 
