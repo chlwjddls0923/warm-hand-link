@@ -95,23 +95,23 @@ function QuarterReport() {
 
         <div className="flex flex-col gap-6 px-5 pt-5">
           {/* Cover */}
-          <section className="rounded-3xl bg-gradient-to-br from-warm via-primary-soft to-primary/85 text-foreground p-7 shadow-[var(--shadow-card)] relative overflow-hidden">
+          <section className="rounded-3xl bg-gradient-to-br from-warm via-primary-soft to-primary/85 text-foreground p-5 shadow-[var(--shadow-card)] relative overflow-hidden">
             <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-primary/15 blur-2xl" />
             <div className="relative">
-              <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-primary bg-background/70 px-2.5 py-1 rounded-full mb-3">
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-primary bg-background/70 px-2.5 py-1 rounded-full mb-2">
                 <Sparkles className="w-3 h-3" />
                 Quarterly Report
               </div>
-              <h2 className="text-[26px] font-bold leading-tight">
-                지호의<br />2026년 2분기
+              <h2 className="text-[24px] font-bold leading-[1.15]">
+                지호의 2026년 2분기
               </h2>
-              <p className="text-[14px] text-foreground/70 mt-1.5">
+              <p className="text-[13px] text-foreground/70 mt-1">
                 4월 1일 - 6월 30일
               </p>
-              <p className="text-[16px] text-foreground/90 mt-5 leading-relaxed">
-                지호의 3개월이<br />이렇게 지나갔어요 🌿
+              <p className="text-[15px] text-foreground/90 mt-2.5 leading-snug">
+                지호의 3개월이 이렇게 지나갔어요 🌿
               </p>
-              <p className="text-[12px] text-foreground/60 mt-5">
+              <p className="text-[12px] text-foreground/60 mt-3">
                 작성자 · 명은경 선생님
               </p>
             </div>
