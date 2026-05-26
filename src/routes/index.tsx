@@ -109,7 +109,7 @@ function RoleCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex items-center gap-3 p-4 rounded-2xl transition-all active:scale-[0.98] text-left ${
+      className={`group flex items-center gap-3 p-3 rounded-2xl transition-all active:scale-[0.98] text-left ${
         isPrimary
           ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)] hover:brightness-105"
           : "bg-card text-card-foreground border border-border shadow-[var(--shadow-card)] hover:border-primary/40"
