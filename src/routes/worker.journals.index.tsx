@@ -76,12 +76,22 @@ function WorkerJournals() {
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
       <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col pb-24">
         {/* Header */}
-        <header className="px-6 pt-8 pb-4">
-          <p className="text-sm text-muted-foreground">{today}</p>
-          <h1 className="mt-1 text-[22px] font-bold text-foreground tracking-tight">
-            안녕하세요,{" "}
-            <span className="text-primary">명은경 선생님</span>
-          </h1>
+        <header className="px-5 pt-5 pb-4">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              aria-label="역할 선택으로"
+              className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)] shrink-0"
+            >
+              <ArrowLeft className="w-5 h-5 text-foreground" />
+            </Link>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-muted-foreground">{today}</p>
+              <h1 className="mt-0.5 text-[20px] font-bold text-foreground tracking-tight truncate">
+                안녕하세요, <span className="text-primary">명은경 선생님</span>
+              </h1>
+            </div>
+          </div>
         </header>
 
         {/* Search */}
