@@ -118,7 +118,7 @@ function QuarterReport() {
           </section>
 
           {/* Activity bar chart */}
-          <section className="rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-card)]">
+          <section className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)]">
             <div className="text-[12px] font-semibold text-primary mb-1">
               📈 활동 참여도
             </div>
