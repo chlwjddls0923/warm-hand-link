@@ -174,7 +174,7 @@ function QuarterReport() {
             <h3 className="text-[18px] font-bold text-foreground leading-snug px-1">
               이번 분기에 처음 한 일들
             </h3>
-            <p className="text-[13.5px] text-muted-foreground mt-1 mb-3 px-1">
+            <p className="text-[13.5px] text-muted-foreground mt-1 mb-2 px-1">
               작은 시작들이 모여 큰 변화가 됐어요.
             </p>
 
