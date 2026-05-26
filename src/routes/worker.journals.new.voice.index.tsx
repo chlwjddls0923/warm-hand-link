@@ -139,7 +139,7 @@ function VoiceJournal() {
           </p>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {/* General journal example */}
           <div className="rounded-2xl bg-warm/60 border border-border/60 px-4 py-3">
             <p className="text-xs font-semibold text-foreground/80">
