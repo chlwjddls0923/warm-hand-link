@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   Sparkles,
   PenLine,
-  Repeat,
 } from "lucide-react";
 import { toast } from "sonner";
 
