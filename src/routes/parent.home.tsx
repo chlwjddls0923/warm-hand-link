@@ -202,8 +202,8 @@ function ParentHome() {
           <TabItem icon={<Home className="w-5 h-5" />} label="홈" active />
           <TabItem icon={<BookOpen className="w-5 h-5" />} label="일지" />
           <TabItem
-            icon={<Home className="w-5 h-5" />}
-            label="홈"
+            icon={<ArrowLeftRight className="w-5 h-5" />}
+            label="역할 전환"
             onClick={() => navigate({ to: "/" })}
           />
           <TabItem icon={<BarChart3 className="w-5 h-5" />} label="리포트" />
