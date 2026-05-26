@@ -28,6 +28,8 @@ export const Route = createFileRoute("/parent/home")({
 
 function ParentHome() {
   const navigate = useNavigate();
+  const myNote = useMyNote();
+
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
