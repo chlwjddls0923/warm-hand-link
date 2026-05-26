@@ -7,6 +7,7 @@ import {
   BarChart3,
   Bell,
   Settings,
+  Home,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
