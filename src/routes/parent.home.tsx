@@ -99,7 +99,7 @@ function ParentHome() {
           </section>
 
           {/* Weekly digest */}
-          <section className="rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-card)]">
+          <section className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)]">
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-semibold text-foreground">
                 📅 이번 주 다이제스트
@@ -109,7 +109,7 @@ function ParentHome() {
               </span>
             </div>
 
-            <ul className="mt-3 space-y-2 text-[15px] text-foreground">
+            <ul className="mt-2 space-y-1.5 text-[15px] text-foreground">
               <li className="flex items-center gap-2">
                 <span className="text-primary">✅</span> 미술 활동 4회 참여
               </li>
@@ -125,7 +125,7 @@ function ParentHome() {
 
             <button
               type="button"
-              className="mt-4 text-[14px] text-primary font-semibold flex items-center gap-1 hover:underline"
+              className="mt-3 text-[14px] text-primary font-semibold flex items-center gap-1 hover:underline"
             >
               주간 리포트 보기
               <ArrowRight className="w-4 h-4" />
@@ -133,7 +133,7 @@ function ParentHome() {
           </section>
 
           {/* Quarterly report — HERO */}
-          <section className="rounded-3xl bg-gradient-to-br from-primary via-primary to-primary/85 text-primary-foreground p-6 shadow-[var(--shadow-card)] relative overflow-hidden">
+          <section className="rounded-3xl bg-gradient-to-br from-primary via-primary to-primary/85 text-primary-foreground p-5 shadow-[var(--shadow-card)] relative overflow-hidden">
             <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-primary-foreground/10 blur-2xl" />
             <div className="absolute -left-4 -bottom-8 w-28 h-28 rounded-full bg-primary-foreground/5 blur-2xl" />
 
@@ -153,11 +153,11 @@ function ParentHome() {
                 <br />
                 성장 리포트
               </h2>
-              <p className="text-[14px] text-primary-foreground/85 mt-1">
+              <p className="text-[14px] text-primary-foreground/85 mt-0.5">
                 4월 - 6월
               </p>
 
-              <p className="mt-4 text-[15px] leading-relaxed text-primary-foreground/95">
+              <p className="mt-3 text-[15px] leading-relaxed text-primary-foreground/95">
                 지호의 3개월이 데이터로
                 <br />
                 정리되었어요.
@@ -168,7 +168,7 @@ function ParentHome() {
                 onClick={() =>
                   navigate({ to: "/parent/report/$quarter", params: { quarter: "2026-q2" } })
                 }
-                className="mt-5 w-full flex items-center justify-center gap-2 bg-primary-foreground text-primary font-semibold py-3.5 rounded-2xl shadow-[var(--shadow-soft)] active:scale-[0.98] transition"
+                className="mt-4 w-full flex items-center justify-center gap-2 bg-primary-foreground text-primary font-semibold py-3.5 rounded-2xl shadow-[var(--shadow-soft)] active:scale-[0.98] transition"
               >
                 리포트 열기
                 <ArrowRight className="w-4 h-4" />
@@ -180,7 +180,7 @@ function ParentHome() {
           <button
             type="button"
             onClick={() => toast("준비 중입니다")}
-            className="rounded-2xl bg-card border border-dashed border-primary/40 p-4 flex items-center gap-3 text-left active:scale-[0.99] transition"
+            className="rounded-2xl bg-card border border-dashed border-primary/40 p-3 flex items-center gap-3 text-left active:scale-[0.99] transition"
           >
             <div className="w-10 h-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
               <PenLine className="w-5 h-5" />
