@@ -133,8 +133,8 @@ function VoiceResult() {
           </div>
           {!isPublic ? (
             <p className="mt-2 text-[12px] text-muted-foreground leading-relaxed">
-              지금은 비공개 상태예요. 토글을 켜면 보호자에게 한 줄 요약이
-              전달돼요.
+              토글을 켜면 한 줄 요약과 일지 본문이 보호자에게 전달돼요.
+              의료·복약 정보는 원문 그대로 함께 전송됩니다.
             </p>
           ) : (
             <div className="mt-3 animate-fade-in space-y-2">
