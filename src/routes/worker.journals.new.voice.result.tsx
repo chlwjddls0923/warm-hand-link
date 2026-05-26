@@ -34,7 +34,9 @@ const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에�
 function VoiceResult() {
   const navigate = useNavigate();
   const [journal, setJournal] = useState(DEFAULT_JOURNAL);
-  const [medical, setMedical] = useState(DEFAULT_MEDICAL);
+  const [medication, setMedication] = useState(DEFAULT_MEDICATION);
+  const [notes, setNotes] = useState(DEFAULT_NOTES);
+  const [emergency, setEmergency] = useState(DEFAULT_EMERGENCY);
   const [isPublic, setIsPublic] = useState(false);
 
   const handleSave = () => {
