@@ -81,7 +81,7 @@
   --secondary: oklch(0.94 0.03 80);
   --secondary-foreground: oklch(0.38 0.04 60);
   --muted: oklch(0.96 0.015 85);
-  --muted-foreground: oklch(0.5 0.02 200);
+  --muted-foreground: oklch(0.38 0.025 220);
   --accent: oklch(0.92 0.045 65);
   --accent-foreground: oklch(0.38 0.05 60);
   --warm: oklch(0.95 0.035 75);
