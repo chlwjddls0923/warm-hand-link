@@ -274,21 +274,21 @@ function QuarterReport() {
           </section>
 
           {/* Teacher letter */}
-          <section className="rounded-3xl bg-warm border border-border/70 p-6 shadow-[var(--shadow-soft)] relative">
+          <section className="rounded-3xl bg-warm border border-border/70 p-5 shadow-[var(--shadow-soft)] relative">
             <div className="text-[12px] font-semibold text-primary mb-2">
               💬 선생님의 메시지
             </div>
-            <p className="text-[16px] font-semibold text-foreground mb-3">
+            <p className="text-[16px] font-semibold text-foreground mb-2">
               지호 어머님께,
             </p>
-            <p className="text-[15px] leading-[1.75] text-foreground/85 whitespace-pre-line">
+            <p className="text-[15px] leading-[1.7] text-foreground/85 whitespace-pre-line">
               {`이번 분기 동안 지호가 보여준 변화가 정말 인상 깊었어요. 특히 5월 중순부터 또래 친구에게 먼저 다가가려는 모습이 자주 보였습니다.
 
 작은 시도들이 쌓여 큰 변화가 되고 있어요. 다음 분기에는 함께 산책 그룹 활동도 시도해 볼 예정입니다.
 
 항상 응원해 주셔서 감사합니다.`}
             </p>
-            <div className="mt-5 text-right">
+            <div className="mt-4 text-right">
               <p className="text-[14px] font-semibold text-foreground">
                 — 명은경 선생님
               </p>
