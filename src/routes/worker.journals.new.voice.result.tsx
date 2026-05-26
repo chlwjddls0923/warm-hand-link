@@ -69,7 +69,7 @@ function VoiceResult() {
         </div>
 
         {/* Meta card */}
-        <div className="mt-4 rounded-2xl bg-warm/50 border border-border/60 px-4 py-3 text-[12px] text-muted-foreground space-y-1">
+        <div className="mt-3 rounded-2xl bg-warm/50 border border-border/60 px-4 py-3 text-[12px] text-muted-foreground space-y-1">
           <div className="flex justify-between">
             <span>작성일</span>
             <span className="text-foreground">{TODAY}</span>
@@ -91,7 +91,8 @@ function VoiceResult() {
         </div>
 
         {/* Journal content */}
-        <div className="mt-5">
+        <div className="mt-4">
+
           <div className="flex items-center justify-between mb-2">
             <label className="text-sm font-semibold text-foreground">
               📝 일지 내용
