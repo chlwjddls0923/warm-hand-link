@@ -39,6 +39,8 @@ function VoiceResult() {
   const [notes, setNotes] = useState(DEFAULT_NOTES);
   const [emergency, setEmergency] = useState(DEFAULT_EMERGENCY);
   const [isPublic, setIsPublic] = useState(false);
+  const inbox = useInbox();
+  const parentNote = inbox.find((n) => n.childId === "minjun");
 
   const handleSave = () => {
     toast.success(
