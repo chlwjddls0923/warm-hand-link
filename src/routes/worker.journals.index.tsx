@@ -65,6 +65,7 @@ const CHILDREN: Child[] = [
 function WorkerJournals() {
   const navigate = useNavigate();
   const [q, setQ] = useState("");
+  const inbox = useInbox();
 
   const today = useMemo(() => {
     const d = new Date();
