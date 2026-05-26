@@ -144,20 +144,26 @@ function WorkerJournals() {
           )}
         </section>
 
-        {/* Floating action button */}
+        {/* Floating action button — extended FAB */}
         <Link
           to="/worker/journals/new"
           aria-label="새 일지 작성"
-          className="absolute right-5 bottom-24 w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-[var(--shadow-soft)] transition-all active:scale-95 hover:brightness-105"
+          className="absolute right-5 bottom-24 h-14 pl-4 pr-5 rounded-full bg-primary text-primary-foreground flex items-center gap-2 shadow-[var(--shadow-soft)] transition-all active:scale-95 hover:brightness-105"
         >
           <Plus className="w-6 h-6" strokeWidth={2.6} />
+          <span className="text-[15px] font-semibold">새 일지</span>
         </Link>
 
         {/* Bottom tab bar */}
         <nav className="absolute bottom-0 left-0 right-0 bg-card/95 backdrop-blur border-t border-border">
-          <ul className="grid grid-cols-4">
+          <ul className="grid grid-cols-5">
             <TabItem icon={<NotebookPen className="w-5 h-5" />} label="일지" active />
             <TabItem icon={<BarChart3 className="w-5 h-5" />} label="통계" />
+            <TabItem
+              icon={<Home className="w-5 h-5" />}
+              label="홈"
+              onClick={() => navigate({ to: "/" })}
+            />
             <TabItem icon={<Bell className="w-5 h-5" />} label="알림" />
             <TabItem icon={<Settings className="w-5 h-5" />} label="설정" />
           </ul>
