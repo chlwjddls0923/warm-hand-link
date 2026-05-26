@@ -220,7 +220,6 @@ function ChildDetail() {
             onClick={() =>
               navigate({
                 to: "/worker/journals/new/voice",
-                search: { child: childId } as never,
               })
             }
             className="w-full h-14 rounded-2xl bg-primary text-primary-foreground font-semibold text-[16px] shadow-[var(--shadow-soft)] flex items-center justify-center gap-2 active:scale-[0.99]"
