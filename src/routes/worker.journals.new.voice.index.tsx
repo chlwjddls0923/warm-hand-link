@@ -90,16 +90,17 @@ function VoiceJournal() {
           </span>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-4">
           <h2 className="text-[20px] font-bold text-foreground leading-snug">
             오늘 {SELECTED_CHILD}이는 어땠나요?
           </h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             편하게 말씀해 주세요. AI가 일지로 정리해드려요.
           </p>
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center gap-5">
+        <div className="flex-1 flex flex-col items-center justify-center gap-4">
+
           <div
             className={`text-4xl font-bold tabular-nums tracking-wider ${
               recording ? "text-destructive" : "text-foreground"
