@@ -250,7 +250,8 @@ function QuarterReport() {
               숫자로 보는 3개월
             </h3>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
+
               {stats.map((s) => (
                 <div
                   key={s.label}
