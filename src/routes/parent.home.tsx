@@ -217,14 +217,17 @@ function TabItem({
   icon,
   label,
   active,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
+  onClick?: () => void;
 }) {
   return (
     <button
       type="button"
+      onClick={onClick}
       className={`flex-1 flex flex-col items-center justify-center gap-0.5 ${
         active ? "text-primary" : "text-muted-foreground"
       }`}
