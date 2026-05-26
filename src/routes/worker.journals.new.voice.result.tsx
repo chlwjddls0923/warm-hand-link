@@ -3,6 +3,7 @@ import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
+import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
 
 export const Route = createFileRoute("/worker/journals/new/voice/result")({
   head: () => ({
