@@ -203,8 +203,12 @@ function ParentHome() {
 
         {/* Bottom tab bar */}
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-background/95 backdrop-blur border-t border-border flex items-stretch h-16 px-2">
-          <TabItem icon={<Home className="w-5 h-5" />} label="홈" active />
-          <TabItem icon={<BookOpen className="w-5 h-5" />} label="일지" />
+          <TabItem
+            icon={<Home className="w-5 h-5" />}
+            label="홈"
+            onClick={() => navigate({ to: "/" })}
+          />
+          <TabItem icon={<BookOpen className="w-5 h-5" />} label="일지" active />
           <TabItem icon={<BarChart3 className="w-5 h-5" />} label="리포트" />
           <TabItem icon={<Settings className="w-5 h-5" />} label="설정" />
         </nav>
@@ -217,14 +221,17 @@ function TabItem({
   icon,
   label,
   active,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
+  onClick?: () => void;
 }) {
   return (
     <button
       type="button"
+      onClick={onClick}
       className={`flex-1 flex flex-col items-center justify-center gap-0.5 ${
         active ? "text-primary" : "text-muted-foreground"
       }`}
