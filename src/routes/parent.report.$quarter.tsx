@@ -246,7 +246,7 @@ function QuarterReport() {
             <div className="text-[12px] font-semibold text-primary mb-1 px-1">
               📊 작은 변화들
             </div>
-            <h3 className="text-[18px] font-bold text-foreground leading-snug px-1 mb-3">
+            <h3 className="text-[18px] font-bold text-foreground leading-snug px-1 mb-2">
               숫자로 보는 3개월
             </h3>
 
