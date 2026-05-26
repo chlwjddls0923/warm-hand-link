@@ -33,27 +33,22 @@ function ParentHome() {
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
       <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col pb-24">
         {/* Header */}
-        <header className="flex items-center justify-between px-5 pt-6 pb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-2xl bg-primary flex items-center justify-center shadow-[var(--shadow-soft)]">
-              <HeartHandshake
-                className="w-4.5 h-4.5 text-primary-foreground"
-                strokeWidth={2.4}
-              />
-            </div>
-            <span className="text-[15px] font-semibold tracking-tight text-foreground">
-              다온케어
-            </span>
-          </div>
-          <div className="flex-1 text-center px-2">
+        <header className="flex items-center gap-2 px-4 pt-5 pb-3">
+          <Link
+            to="/"
+            aria-label="역할 선택으로"
+            className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)] shrink-0"
+          >
+            <ArrowLeft className="w-5 h-5 text-foreground" />
+          </Link>
+          <div className="flex-1 text-center px-1 min-w-0">
             <p className="text-[15px] font-medium text-foreground truncate">
-              안녕하세요,{" "}
-              <span className="font-semibold">지호 어머님</span>
+              안녕하세요, <span className="font-semibold">지호 어머님</span>
             </p>
           </div>
           <button
             type="button"
-            className="relative w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)]"
+            className="relative w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)] shrink-0"
             aria-label="알림"
           >
             <Bell className="w-5 h-5 text-foreground" />
