@@ -174,7 +174,6 @@ function WorkerJournals() {
 }
 
 function TabItem({
-function TabItem({
   icon,
   label,
   active = false,
