@@ -167,7 +167,7 @@ function VoiceResult() {
 
 
         {/* Parent share toggle */}
-        <div className="mt-5 rounded-2xl bg-primary-soft/30 border border-primary/20 px-4 py-3.5">
+        <div className="mt-4 rounded-2xl bg-primary-soft/30 border border-primary/20 px-4 py-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-foreground">
               보호자에게 공개
