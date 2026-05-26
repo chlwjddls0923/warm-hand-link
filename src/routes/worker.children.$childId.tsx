@@ -171,7 +171,7 @@ function ChildDetail() {
             <div className="text-[13px] font-semibold text-foreground mb-2 px-1">
               ✨ 이번 분기 하이라이트
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
               <StatBox label="작성된 일지" value={`${child.stats.quarterJournals}개`} />
               <StatBox label="새로 시도한 것" value={`${child.stats.newTries}가지`} />
               <StatBox label="또래 상호작용" value={`${child.stats.peerInteractions}회`} />
@@ -191,13 +191,13 @@ function ChildDetail() {
                 전체 보기 →
               </button>
             </div>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1.5">
               {child.history.map((j) => (
                 <li key={j.date}>
                   <button
                     type="button"
                     onClick={() => toast("일지 상세 화면 — 준비 중")}
-                    className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] text-left active:scale-[0.99]"
+                    className="w-full flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] text-left active:scale-[0.99]"
                   >
                     <div className="flex-1 min-w-0">
                       <div className="text-[12px] text-muted-foreground">{j.date}</div>
