@@ -11,6 +11,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
 
 export const Route = createFileRoute("/worker/journals/")({
   head: () => ({
@@ -64,6 +65,7 @@ const CHILDREN: Child[] = [
 function WorkerJournals() {
   const navigate = useNavigate();
   const [q, setQ] = useState("");
+  const inbox = useInbox();
 
   const today = useMemo(() => {
     const d = new Date();
@@ -93,6 +95,64 @@ function WorkerJournals() {
             </div>
           </div>
         </header>
+
+        {/* Parent notes inbox */}
+        {inbox.length > 0 && (
+          <section className="px-5 mb-3">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[14px] font-semibold text-foreground">
+                📬 오늘 받은 보호자 메모
+              </span>
+              <button
+                type="button"
+                className="text-[12px] text-primary font-medium"
+              >
+                전체 보기 →
+              </button>
+            </div>
+            <ul className="flex flex-col gap-2">
+              {inbox.slice(0, 3).map((n) => {
+                const meta = CATEGORY_META[n.category];
+                return (
+                  <li key={n.id}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate({
+                          to: "/worker/children/$childId",
+                          params: { childId: n.childId },
+                        })
+                      }
+                      className="w-full flex items-center gap-3 p-3 rounded-2xl bg-card border border-border text-left active:scale-[0.99] transition"
+                    >
+                      <div className="w-9 h-9 rounded-full bg-primary-soft flex items-center justify-center text-[18px] shrink-0">
+                        {meta.icon}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[11px] text-muted-foreground">
+                          {n.parentLabel}
+                        </div>
+                        <p className="text-[14px] text-foreground line-clamp-1">
+                          {n.content}
+                        </p>
+                      </div>
+                      <div className="flex flex-col items-end gap-1 shrink-0">
+                        <span className="text-[11px] text-muted-foreground">
+                          {n.time}
+                        </span>
+                        {n.unread && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-primary text-primary-foreground">
+                            NEW
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {/* Search */}
         <div className="px-5">

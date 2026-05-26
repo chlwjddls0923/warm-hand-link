@@ -11,7 +11,7 @@ import {
   PenLine,
   ArrowLeftRight,
 } from "lucide-react";
-import { toast } from "sonner";
+import { CATEGORY_META, useMyNote } from "@/lib/parent-note-store";
 
 export const Route = createFileRoute("/parent/home")({
   head: () => ({
@@ -28,6 +28,8 @@ export const Route = createFileRoute("/parent/home")({
 
 function ParentHome() {
   const navigate = useNavigate();
+  const myNote = useMyNote();
+
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/30 flex justify-center font-sans">
@@ -178,23 +180,51 @@ function ParentHome() {
           </section>
 
           {/* Two-way note */}
-          <button
-            type="button"
-            onClick={() => toast("준비 중입니다")}
-            className="rounded-2xl bg-card border border-dashed border-primary/40 p-3 flex items-center gap-3 text-left active:scale-[0.99] transition"
-          >
-            <div className="w-10 h-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
-              <PenLine className="w-5 h-5" />
-            </div>
-            <div className="flex-1">
-              <div className="text-[15px] font-semibold text-foreground">
-                이번 주 명은경 선생님께 한 줄 남기기
+          {myNote ? (
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/parent/note/new" })}
+              className="rounded-2xl bg-card border border-primary/30 p-3 text-left active:scale-[0.99] transition"
+            >
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[13px] font-semibold text-primary">
+                  ✅ 오늘 보낸 한 줄
+                </span>
+                <span className="text-[11px] text-muted-foreground">
+                  {myNote.time}
+                </span>
               </div>
-              <div className="text-[13px] text-muted-foreground mt-0.5">
-                작은 인사도 큰 힘이 돼요
+              <div className="flex items-start gap-2">
+                <span className="text-[18px] leading-none mt-0.5">
+                  {CATEGORY_META[myNote.category].icon}
+                </span>
+                <p className="flex-1 text-[14px] text-foreground leading-relaxed line-clamp-2">
+                  {myNote.content}
+                </p>
               </div>
-            </div>
-          </button>
+              <div className="mt-2 text-[12px] text-primary font-medium">
+                수정하기 →
+              </div>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/parent/note/new" })}
+              className="rounded-2xl bg-card border border-dashed border-primary/40 p-3 flex items-center gap-3 text-left active:scale-[0.99] transition"
+            >
+              <div className="w-10 h-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                <PenLine className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <div className="text-[15px] font-semibold text-foreground">
+                  이번 주 명은경 선생님께 한 줄 남기기
+                </div>
+                <div className="text-[13px] text-muted-foreground mt-0.5">
+                  작은 인사도 큰 힘이 돼요
+                </div>
+              </div>
+            </button>
+          )}
         </div>
 
         {/* Demo notice */}

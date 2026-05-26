@@ -14,6 +14,7 @@ import { Route as ParentHomeRouteImport } from './routes/parent.home'
 import { Route as WorkerJournalsIndexRouteImport } from './routes/worker.journals.index'
 import { Route as WorkerChildrenChildIdRouteImport } from './routes/worker.children.$childId'
 import { Route as ParentReportQuarterRouteImport } from './routes/parent.report.$quarter'
+import { Route as ParentNoteNewRouteImport } from './routes/parent.note.new'
 import { Route as WorkerJournalsNewIndexRouteImport } from './routes/worker.journals.new.index'
 import { Route as WorkerJournalsNewVoiceRouteImport } from './routes/worker.journals.new.voice'
 import { Route as WorkerJournalsNewVoiceIndexRouteImport } from './routes/worker.journals.new.voice.index'
@@ -44,6 +45,11 @@ const ParentReportQuarterRoute = ParentReportQuarterRouteImport.update({
   path: '/parent/report/$quarter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentNoteNewRoute = ParentNoteNewRouteImport.update({
+  id: '/parent/note/new',
+  path: '/parent/note/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkerJournalsNewIndexRoute = WorkerJournalsNewIndexRouteImport.update({
   id: '/worker/journals/new/',
   path: '/worker/journals/new/',
@@ -70,6 +76,7 @@ const WorkerJournalsNewVoiceResultRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
+  '/parent/note/new': typeof ParentNoteNewRoute
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/worker/journals/': typeof WorkerJournalsIndexRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
+  '/parent/note/new': typeof ParentNoteNewRoute
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/worker/journals': typeof WorkerJournalsIndexRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
+  '/parent/note/new': typeof ParentNoteNewRoute
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/worker/journals/': typeof WorkerJournalsIndexRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/parent/home'
+    | '/parent/note/new'
     | '/parent/report/$quarter'
     | '/worker/children/$childId'
     | '/worker/journals/'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/parent/home'
+    | '/parent/note/new'
     | '/parent/report/$quarter'
     | '/worker/children/$childId'
     | '/worker/journals'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/parent/home'
+    | '/parent/note/new'
     | '/parent/report/$quarter'
     | '/worker/children/$childId'
     | '/worker/journals/'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ParentHomeRoute: typeof ParentHomeRoute
+  ParentNoteNewRoute: typeof ParentNoteNewRoute
   ParentReportQuarterRoute: typeof ParentReportQuarterRoute
   WorkerChildrenChildIdRoute: typeof WorkerChildrenChildIdRoute
   WorkerJournalsIndexRoute: typeof WorkerJournalsIndexRoute
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/parent/report/$quarter'
       fullPath: '/parent/report/$quarter'
       preLoaderRoute: typeof ParentReportQuarterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/note/new': {
+      id: '/parent/note/new'
+      path: '/parent/note/new'
+      fullPath: '/parent/note/new'
+      preLoaderRoute: typeof ParentNoteNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/journals/new/': {
@@ -232,6 +252,7 @@ const WorkerJournalsNewVoiceRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ParentHomeRoute: ParentHomeRoute,
+  ParentNoteNewRoute: ParentNoteNewRoute,
   ParentReportQuarterRoute: ParentReportQuarterRoute,
   WorkerChildrenChildIdRoute: WorkerChildrenChildIdRoute,
   WorkerJournalsIndexRoute: WorkerJournalsIndexRoute,

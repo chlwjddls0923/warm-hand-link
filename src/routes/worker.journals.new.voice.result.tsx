@@ -3,6 +3,7 @@ import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
+import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
 
 export const Route = createFileRoute("/worker/journals/new/voice/result")({
   head: () => ({
@@ -38,6 +39,8 @@ function VoiceResult() {
   const [notes, setNotes] = useState(DEFAULT_NOTES);
   const [emergency, setEmergency] = useState(DEFAULT_EMERGENCY);
   const [isPublic, setIsPublic] = useState(false);
+  const inbox = useInbox();
+  const parentNote = inbox.find((n) => n.childId === "minjun");
 
   const handleSave = () => {
     toast.success(
@@ -89,6 +92,30 @@ function VoiceResult() {
             </button>
           </div>
         </div>
+
+        {/* Parent note mini card */}
+        {parentNote && (
+          <div className="mt-3 rounded-xl bg-primary-soft/40 border border-primary/20 p-3">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-base">📬</span>
+              <span className="text-[12px] font-semibold text-foreground flex-1">
+                오늘 어머님이 전한 한 줄
+              </span>
+              <span className="text-[10px] text-muted-foreground">
+                {parentNote.time}
+              </span>
+            </div>
+            <p className="text-[13px] text-foreground leading-relaxed">
+              {parentNote.content}
+            </p>
+            <div className="mt-1.5">
+              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-card border border-border text-foreground">
+                {CATEGORY_META[parentNote.category].icon}{" "}
+                {CATEGORY_META[parentNote.category].label}
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Journal content */}
         <div className="mt-4">
