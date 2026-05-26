@@ -186,8 +186,10 @@ function VoiceResult() {
               <div className="bg-preview-bubble text-foreground text-[13px] leading-relaxed rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[90%]">
                 {PARENT_PREVIEW}
               </div>
-              <p className="text-[11px] text-muted-foreground pt-1">
+              <p className="text-[11px] text-muted-foreground pt-1 leading-relaxed">
                 📱 카카오톡 <span className="text-muted-foreground/70">(실패 시 SMS 자동 대체)</span>
+                <br />
+                🛡️ 의료·복약 정보는 별도 안전 채널로 원문 그대로 전송됩니다
               </p>
             </div>
           )}
