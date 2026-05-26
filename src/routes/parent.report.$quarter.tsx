@@ -211,7 +211,7 @@ function QuarterReport() {
             <h3 className="text-[18px] font-bold text-foreground leading-snug px-1">
               이번 분기의 빛나는 순간
             </h3>
-            <p className="text-[13.5px] text-muted-foreground mt-1 mb-3 px-1">
+            <p className="text-[13.5px] text-muted-foreground mt-1 mb-2 px-1">
               선생님이 골라주신 3가지 장면
             </p>
 
