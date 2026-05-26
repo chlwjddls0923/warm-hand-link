@@ -129,7 +129,7 @@ function QuarterReport() {
               이번 분기 동안 점점 더 오래 머물 수 있게 됐어요.
             </p>
 
-            <div className="h-48 mt-4 -ml-2">
+            <div className="h-44 mt-3 -ml-2">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={activityData} margin={{ top: 24, right: 8, bottom: 0, left: 0 }}>
                   <defs>
