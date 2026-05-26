@@ -174,18 +174,22 @@ function WorkerJournals() {
 }
 
 function TabItem({
+function TabItem({
   icon,
   label,
   active = false,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
+  onClick?: () => void;
 }) {
   return (
     <li>
       <button
         type="button"
+        onClick={onClick}
         className={`w-full flex flex-col items-center gap-1 py-3 text-xs ${
           active ? "text-primary font-semibold" : "text-muted-foreground"
         }`}
