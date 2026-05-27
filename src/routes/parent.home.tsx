@@ -3,7 +3,7 @@ import {
   Bell,
   Home,
   BookOpen,
-  BarChart3,
+  ClipboardList,
   Settings,
   ArrowRight,
   ArrowLeft,
@@ -12,6 +12,7 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 import { CATEGORY_META, useMyNote } from "@/lib/parent-note-store";
+import { FEATURED_POLICY_ID, getPolicy, POLICY_CATEGORY_META } from "@/lib/policy-data";
 import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/parent/home")({
@@ -139,6 +140,63 @@ function ParentHome() {
             </button>
           </section>
 
+          {/* Featured policy */}
+          {(() => {
+            const featured = getPolicy(FEATURED_POLICY_ID);
+            if (!featured) return null;
+            const meta = POLICY_CATEGORY_META[featured.category];
+            return (
+              <section className="rounded-2xl bg-warm border border-border/60 p-3">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[14px] font-semibold text-foreground">
+                    📌 이번 주 추천 정책
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => navigate({ to: "/parent/policies" })}
+                    className="text-[12px] text-primary font-semibold hover:underline"
+                  >
+                    더보기 →
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate({
+                      to: "/parent/policies/$id",
+                      params: { id: featured.id },
+                    })
+                  }
+                  className="w-full rounded-xl bg-card border border-border p-3 text-left active:scale-[0.99] transition flex items-start gap-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-primary-soft flex items-center justify-center text-[20px] shrink-0">
+                    {meta.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <div className="text-[15px] font-bold text-foreground">
+                        {featured.title}
+                      </div>
+                      {featured.isDeadlineSoon && (
+                        <span className="px-1.5 py-0.5 rounded-md bg-destructive text-destructive-foreground text-[10px] font-bold">
+                          마감 임박
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[13px] text-muted-foreground line-clamp-1 mt-0.5">
+                      {featured.summary}
+                    </p>
+                    {featured.isDeadlineSoon && (
+                      <div className="text-[12px] text-destructive font-medium mt-1">
+                        {featured.metaDeadline}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              </section>
+            );
+          })()}
+
           {/* Quarterly report — HERO */}
           <section className="rounded-3xl bg-gradient-to-br from-primary via-primary to-primary/85 text-primary-foreground p-5 shadow-[var(--shadow-card)] relative overflow-hidden">
             <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-primary-foreground/10 blur-2xl" />
@@ -247,7 +305,7 @@ function ParentHome() {
             label="역할 전환"
             onClick={() => navigate({ to: "/" })}
           />
-          <TabItem icon={<BarChart3 className="w-5 h-5" />} label="리포트" onClick={() => showPreparing("리포트")} />
+          <TabItem icon={<ClipboardList className="w-5 h-5" />} label="정책" onClick={() => navigate({ to: "/parent/policies" })} />
           <TabItem icon={<Settings className="w-5 h-5" />} label="설정" onClick={() => showPreparing("설정")} />
         </nav>
       </main>
