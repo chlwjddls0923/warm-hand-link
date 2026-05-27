@@ -19,8 +19,10 @@ import { Route as ParentPoliciesIdRouteImport } from './routes/parent.policies.$
 import { Route as ParentNoteNewRouteImport } from './routes/parent.note.new'
 import { Route as WorkerJournalsNewIndexRouteImport } from './routes/worker.journals.new.index'
 import { Route as WorkerJournalsNewVoiceRouteImport } from './routes/worker.journals.new.voice'
+import { Route as ParentPoliciesIdCheckRouteImport } from './routes/parent.policies.$id.check'
 import { Route as WorkerJournalsNewVoiceIndexRouteImport } from './routes/worker.journals.new.voice.index'
 import { Route as WorkerJournalsNewVoiceResultRouteImport } from './routes/worker.journals.new.voice.result'
+import { Route as ParentPoliciesIdCheckResultRouteImport } from './routes/parent.policies.$id.check.result'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -72,6 +74,11 @@ const WorkerJournalsNewVoiceRoute = WorkerJournalsNewVoiceRouteImport.update({
   path: '/worker/journals/new/voice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentPoliciesIdCheckRoute = ParentPoliciesIdCheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => ParentPoliciesIdRoute,
+} as any)
 const WorkerJournalsNewVoiceIndexRoute =
   WorkerJournalsNewVoiceIndexRouteImport.update({
     id: '/',
@@ -84,18 +91,26 @@ const WorkerJournalsNewVoiceResultRoute =
     path: '/result',
     getParentRoute: () => WorkerJournalsNewVoiceRoute,
   } as any)
+const ParentPoliciesIdCheckResultRoute =
+  ParentPoliciesIdCheckResultRouteImport.update({
+    id: '/result',
+    path: '/result',
+    getParentRoute: () => ParentPoliciesIdCheckRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
-  '/parent/policies/$id': typeof ParentPoliciesIdRoute
+  '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/parent/policies/': typeof ParentPoliciesIndexRoute
   '/worker/journals/': typeof WorkerJournalsIndexRoute
+  '/parent/policies/$id/check': typeof ParentPoliciesIdCheckRouteWithChildren
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRouteWithChildren
   '/worker/journals/new/': typeof WorkerJournalsNewIndexRoute
+  '/parent/policies/$id/check/result': typeof ParentPoliciesIdCheckResultRoute
   '/worker/journals/new/voice/result': typeof WorkerJournalsNewVoiceResultRoute
   '/worker/journals/new/voice/': typeof WorkerJournalsNewVoiceIndexRoute
 }
@@ -103,12 +118,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
-  '/parent/policies/$id': typeof ParentPoliciesIdRoute
+  '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/parent/policies': typeof ParentPoliciesIndexRoute
   '/worker/journals': typeof WorkerJournalsIndexRoute
+  '/parent/policies/$id/check': typeof ParentPoliciesIdCheckRouteWithChildren
   '/worker/journals/new': typeof WorkerJournalsNewIndexRoute
+  '/parent/policies/$id/check/result': typeof ParentPoliciesIdCheckResultRoute
   '/worker/journals/new/voice/result': typeof WorkerJournalsNewVoiceResultRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceIndexRoute
 }
@@ -117,13 +134,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
-  '/parent/policies/$id': typeof ParentPoliciesIdRoute
+  '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/parent/policies/': typeof ParentPoliciesIndexRoute
   '/worker/journals/': typeof WorkerJournalsIndexRoute
+  '/parent/policies/$id/check': typeof ParentPoliciesIdCheckRouteWithChildren
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRouteWithChildren
   '/worker/journals/new/': typeof WorkerJournalsNewIndexRoute
+  '/parent/policies/$id/check/result': typeof ParentPoliciesIdCheckResultRoute
   '/worker/journals/new/voice/result': typeof WorkerJournalsNewVoiceResultRoute
   '/worker/journals/new/voice/': typeof WorkerJournalsNewVoiceIndexRoute
 }
@@ -138,8 +157,10 @@ export interface FileRouteTypes {
     | '/worker/children/$childId'
     | '/parent/policies/'
     | '/worker/journals/'
+    | '/parent/policies/$id/check'
     | '/worker/journals/new/voice'
     | '/worker/journals/new/'
+    | '/parent/policies/$id/check/result'
     | '/worker/journals/new/voice/result'
     | '/worker/journals/new/voice/'
   fileRoutesByTo: FileRoutesByTo
@@ -152,7 +173,9 @@ export interface FileRouteTypes {
     | '/worker/children/$childId'
     | '/parent/policies'
     | '/worker/journals'
+    | '/parent/policies/$id/check'
     | '/worker/journals/new'
+    | '/parent/policies/$id/check/result'
     | '/worker/journals/new/voice/result'
     | '/worker/journals/new/voice'
   id:
@@ -165,8 +188,10 @@ export interface FileRouteTypes {
     | '/worker/children/$childId'
     | '/parent/policies/'
     | '/worker/journals/'
+    | '/parent/policies/$id/check'
     | '/worker/journals/new/voice'
     | '/worker/journals/new/'
+    | '/parent/policies/$id/check/result'
     | '/worker/journals/new/voice/result'
     | '/worker/journals/new/voice/'
   fileRoutesById: FileRoutesById
@@ -175,7 +200,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ParentHomeRoute: typeof ParentHomeRoute
   ParentNoteNewRoute: typeof ParentNoteNewRoute
-  ParentPoliciesIdRoute: typeof ParentPoliciesIdRoute
+  ParentPoliciesIdRoute: typeof ParentPoliciesIdRouteWithChildren
   ParentReportQuarterRoute: typeof ParentReportQuarterRoute
   WorkerChildrenChildIdRoute: typeof WorkerChildrenChildIdRoute
   ParentPoliciesIndexRoute: typeof ParentPoliciesIndexRoute
@@ -256,6 +281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerJournalsNewVoiceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent/policies/$id/check': {
+      id: '/parent/policies/$id/check'
+      path: '/check'
+      fullPath: '/parent/policies/$id/check'
+      preLoaderRoute: typeof ParentPoliciesIdCheckRouteImport
+      parentRoute: typeof ParentPoliciesIdRoute
+    }
     '/worker/journals/new/voice/': {
       id: '/worker/journals/new/voice/'
       path: '/'
@@ -270,8 +302,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerJournalsNewVoiceResultRouteImport
       parentRoute: typeof WorkerJournalsNewVoiceRoute
     }
+    '/parent/policies/$id/check/result': {
+      id: '/parent/policies/$id/check/result'
+      path: '/result'
+      fullPath: '/parent/policies/$id/check/result'
+      preLoaderRoute: typeof ParentPoliciesIdCheckResultRouteImport
+      parentRoute: typeof ParentPoliciesIdCheckRoute
+    }
   }
 }
+
+interface ParentPoliciesIdCheckRouteChildren {
+  ParentPoliciesIdCheckResultRoute: typeof ParentPoliciesIdCheckResultRoute
+}
+
+const ParentPoliciesIdCheckRouteChildren: ParentPoliciesIdCheckRouteChildren = {
+  ParentPoliciesIdCheckResultRoute: ParentPoliciesIdCheckResultRoute,
+}
+
+const ParentPoliciesIdCheckRouteWithChildren =
+  ParentPoliciesIdCheckRoute._addFileChildren(
+    ParentPoliciesIdCheckRouteChildren,
+  )
+
+interface ParentPoliciesIdRouteChildren {
+  ParentPoliciesIdCheckRoute: typeof ParentPoliciesIdCheckRouteWithChildren
+}
+
+const ParentPoliciesIdRouteChildren: ParentPoliciesIdRouteChildren = {
+  ParentPoliciesIdCheckRoute: ParentPoliciesIdCheckRouteWithChildren,
+}
+
+const ParentPoliciesIdRouteWithChildren =
+  ParentPoliciesIdRoute._addFileChildren(ParentPoliciesIdRouteChildren)
 
 interface WorkerJournalsNewVoiceRouteChildren {
   WorkerJournalsNewVoiceResultRoute: typeof WorkerJournalsNewVoiceResultRoute
@@ -293,7 +356,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ParentHomeRoute: ParentHomeRoute,
   ParentNoteNewRoute: ParentNoteNewRoute,
-  ParentPoliciesIdRoute: ParentPoliciesIdRoute,
+  ParentPoliciesIdRoute: ParentPoliciesIdRouteWithChildren,
   ParentReportQuarterRoute: ParentReportQuarterRoute,
   WorkerChildrenChildIdRoute: WorkerChildrenChildIdRoute,
   ParentPoliciesIndexRoute: ParentPoliciesIndexRoute,
