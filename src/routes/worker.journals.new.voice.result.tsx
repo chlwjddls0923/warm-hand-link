@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { showPreparing } from "@/lib/preparing-toast";
 import { Switch } from "@/components/ui/switch";
 import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
 
