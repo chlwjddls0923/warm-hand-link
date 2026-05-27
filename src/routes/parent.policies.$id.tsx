@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Share2 } from "lucide-react";
 import { getPolicy, POLICY_CATEGORY_META } from "@/lib/policy-data";
 import { showPreparing } from "@/lib/preparing-toast";
@@ -12,7 +12,14 @@ export const Route = createFileRoute("/parent/policies/$id")({
 
 function PolicyDetail() {
   const { id } = Route.useParams();
+  const isCheckRoute = useRouterState({
+    select: (state) => state.location.pathname.startsWith(`/parent/policies/${id}/check`),
+  });
   const policy = getPolicy(id);
+
+  if (isCheckRoute) {
+    return <Outlet />;
+  }
 
   if (!policy) {
     return (
