@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Mic, Video, ListChecks, ChevronLeft, ChevronRight } from "lucide-react";
 import { showPreparing } from "@/lib/preparing-toast";
 import { useState } from "react";
-import { useState } from "react";
 import {
   Select,
   SelectContent,
