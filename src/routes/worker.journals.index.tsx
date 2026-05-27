@@ -232,14 +232,14 @@ function WorkerJournals() {
         <nav className="absolute bottom-0 left-0 right-0 bg-card/95 backdrop-blur border-t border-border">
           <ul className="grid grid-cols-5">
             <TabItem icon={<NotebookPen className="w-5 h-5" />} label="일지" active />
-            <TabItem icon={<BarChart3 className="w-5 h-5" />} label="통계" />
+            <TabItem icon={<BarChart3 className="w-5 h-5" />} label="통계" onClick={showPreparing} />
             <TabItem
               icon={<Home className="w-5 h-5" />}
               label="홈"
               onClick={() => navigate({ to: "/" })}
             />
-            <TabItem icon={<Bell className="w-5 h-5" />} label="알림" />
-            <TabItem icon={<Settings className="w-5 h-5" />} label="설정" />
+            <TabItem icon={<Bell className="w-5 h-5" />} label="알림" onClick={showPreparing} />
+            <TabItem icon={<Settings className="w-5 h-5" />} label="설정" onClick={showPreparing} />
           </ul>
         </nav>
       </main>
