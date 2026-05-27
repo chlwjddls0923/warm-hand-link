@@ -12,6 +12,7 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 import { CATEGORY_META, useMyNote } from "@/lib/parent-note-store";
+import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/parent/home")({
   head: () => ({
