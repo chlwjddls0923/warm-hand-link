@@ -8,7 +8,7 @@ export const Route = createFileRoute("/parent/policies/")({
   head: () => ({
     meta: [{ title: "지호에게 맞는 정책 — 다온케어" }],
   }),
-  component: PoliciesIndex;
+  component: PoliciesIndex,
 });
 
 const FILTERS: { key: PolicyCategory | "all"; label: string }[] = [
