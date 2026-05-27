@@ -71,7 +71,13 @@ function NewJournal() {
           </h2>
           <div className="mt-2">
 
-            <Select value={selectedChild} onValueChange={setSelectedChild}>
+            <Select
+              value={selectedChild}
+              onValueChange={(v) => {
+                if (v !== selectedChild) showPreparing();
+                setSelectedChild(v);
+              }}
+            >
               <SelectTrigger className="w-full h-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] px-4 text-[16px] focus:ring-1 focus:ring-primary">
                 <SelectValue placeholder="아동을 선택하세요">
                   {selected.name} 만 {selected.age}세
