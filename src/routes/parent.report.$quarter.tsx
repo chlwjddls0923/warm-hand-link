@@ -85,7 +85,7 @@ function QuarterReport() {
           </h1>
           <button
             type="button"
-            onClick={showPreparing}
+            onClick={() => showPreparing("공유하기")}
             className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shrink-0"
             aria-label="공유"
           >
@@ -303,7 +303,7 @@ function QuarterReport() {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={showPreparing}
+                onClick={() => showPreparing("PDF 저장")}
                 className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground font-semibold py-3.5 rounded-2xl shadow-[var(--shadow-soft)] active:scale-[0.98] transition"
               >
                 <FileDown className="w-4.5 h-4.5" />
@@ -311,7 +311,7 @@ function QuarterReport() {
               </button>
               <button
                 type="button"
-                onClick={showPreparing}
+                onClick={() => showPreparing("면담 일정 추가")}
                 className="w-full flex items-center justify-center gap-2 bg-card border border-primary/40 text-primary font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition"
               >
                 <CalendarPlus className="w-4.5 h-4.5" />
