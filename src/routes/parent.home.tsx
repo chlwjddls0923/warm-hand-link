@@ -51,6 +51,7 @@ function ParentHome() {
           </div>
           <button
             type="button"
+            onClick={showPreparing}
             className="relative w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)] shrink-0"
             aria-label="알림"
           >
