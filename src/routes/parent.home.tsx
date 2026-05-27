@@ -3,7 +3,7 @@ import {
   Bell,
   Home,
   BookOpen,
-  BarChart3,
+  ClipboardList,
   Settings,
   ArrowRight,
   ArrowLeft,
@@ -12,6 +12,7 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 import { CATEGORY_META, useMyNote } from "@/lib/parent-note-store";
+import { FEATURED_POLICY_ID, getPolicy, POLICY_CATEGORY_META } from "@/lib/policy-data";
 import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/parent/home")({
