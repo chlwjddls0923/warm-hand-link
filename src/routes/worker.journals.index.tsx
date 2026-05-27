@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
+import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/worker/journals/")({
   head: () => ({
