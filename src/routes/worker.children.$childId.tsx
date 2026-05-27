@@ -122,6 +122,7 @@ function ChildDetail() {
           </h1>
           <button
             type="button"
+            onClick={showPreparing}
             aria-label="더보기"
             className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)]"
           >
