@@ -106,6 +106,7 @@ function WorkerJournals() {
               </span>
               <button
                 type="button"
+                onClick={showPreparing}
                 className="text-[12px] text-primary font-medium"
               >
                 전체 보기 →
