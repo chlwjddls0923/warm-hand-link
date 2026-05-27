@@ -131,6 +131,7 @@ function ParentHome() {
 
             <button
               type="button"
+              onClick={showPreparing}
               className="mt-3 text-[14px] text-primary font-semibold flex items-center gap-1 hover:underline"
             >
               주간 리포트 보기
