@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Share2 } from "lucide-react";
 import { getPolicy, POLICY_CATEGORY_META } from "@/lib/policy-data";
 import { showPreparing } from "@/lib/preparing-toast";
@@ -7,17 +7,21 @@ export const Route = createFileRoute("/parent/policies/$id")({
   head: () => ({
     meta: [{ title: "정책 상세 — 다온케어" }],
   }),
-  loader: ({ params }) => {
-    const policy = getPolicy(params.id);
-    if (!policy) throw notFound();
-    return { policy };
-  },
   component: PolicyDetail,
 });
 
 function PolicyDetail() {
-  const { policy } = Route.useLoaderData();
-  const navigate = useNavigate();
+  const { id } = Route.useParams();
+  const policy = getPolicy(id);
+
+  if (!policy) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-foreground">
+        정책을 찾을 수 없어요
+      </div>
+    );
+  }
+
   const meta = POLICY_CATEGORY_META[policy.category];
 
   return (
