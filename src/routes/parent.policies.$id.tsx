@@ -76,9 +76,9 @@ function PolicyDetail() {
           </section>
 
           {/* Eligibility check CTA */}
-          <button
-            type="button"
-            onClick={() => showPreparing("자격 확인하기")}
+          <Link
+            to="/parent/policies/$id/check"
+            params={{ id: policy.id }}
             className="rounded-2xl bg-primary text-primary-foreground p-4 flex items-center gap-3 text-left active:scale-[0.99] transition shadow-[var(--shadow-card)]"
           >
             <div className="text-[26px] shrink-0">🎯</div>
@@ -89,7 +89,7 @@ function PolicyDetail() {
               </div>
             </div>
             <ArrowRight className="w-5 h-5 shrink-0" />
-          </button>
+          </Link>
 
           <Section title="📋 지원 대상">
             <ul className="space-y-1.5">
