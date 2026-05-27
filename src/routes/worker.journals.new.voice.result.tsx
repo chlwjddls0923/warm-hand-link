@@ -235,7 +235,7 @@ function VoiceResult() {
         <div className="mt-4 flex items-center gap-2">
           <button
             type="button"
-            onClick={() => toast("임시저장 되었어요")}
+            onClick={showPreparing}
             className="px-4 py-3 rounded-2xl border border-border text-sm font-medium text-foreground hover:bg-warm/50 transition-colors"
           >
             임시저장
