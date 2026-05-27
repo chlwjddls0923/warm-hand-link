@@ -122,7 +122,7 @@ function ChildDetail() {
           </h1>
           <button
             type="button"
-            onClick={showPreparing}
+            onClick={() => showPreparing("더보기")}
             aria-label="더보기"
             className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)]"
           >
@@ -154,7 +154,7 @@ function ChildDetail() {
           {/* Recent journal */}
           <button
             type="button"
-            onClick={() => showPreparing()}
+            onClick={() => showPreparing("일지 상세 보기")}
             className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-card)] flex items-center gap-3 text-left active:scale-[0.99]"
           >
             <div className="flex-1 min-w-0">
@@ -186,7 +186,7 @@ function ChildDetail() {
               <div className="text-[13px] font-semibold text-foreground">📚 이전 일지</div>
               <button
                 type="button"
-                onClick={() => showPreparing()}
+                onClick={() => showPreparing("전체 일지 보기")}
                 className="text-[13px] text-primary font-semibold"
               >
                 전체 보기 →
@@ -197,7 +197,7 @@ function ChildDetail() {
                 <li key={j.date}>
                   <button
                     type="button"
-                    onClick={() => showPreparing()}
+                    onClick={() => showPreparing("일지 상세 보기")}
                     className="w-full flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] text-left active:scale-[0.99]"
                   >
                     <div className="flex-1 min-w-0">
