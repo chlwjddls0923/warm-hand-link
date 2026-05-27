@@ -16,7 +16,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { toast } from "sonner";
+import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/parent/report/$quarter")({
   head: () => ({
@@ -85,7 +85,7 @@ function QuarterReport() {
           </h1>
           <button
             type="button"
-            onClick={() => toast("공유 링크를 복사했어요")}
+            onClick={showPreparing}
             className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shrink-0"
             aria-label="공유"
           >
@@ -303,7 +303,7 @@ function QuarterReport() {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => toast.success("PDF로 저장했어요")}
+                onClick={showPreparing}
                 className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground font-semibold py-3.5 rounded-2xl shadow-[var(--shadow-soft)] active:scale-[0.98] transition"
               >
                 <FileDown className="w-4.5 h-4.5" />
@@ -311,7 +311,7 @@ function QuarterReport() {
               </button>
               <button
                 type="button"
-                onClick={() => toast("캘린더에 추가했어요")}
+                onClick={showPreparing}
                 className="w-full flex items-center justify-center gap-2 bg-card border border-primary/40 text-primary font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition"
               >
                 <CalendarPlus className="w-4.5 h-4.5" />

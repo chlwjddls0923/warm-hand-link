@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { showPreparing } from "@/lib/preparing-toast";
 import { Switch } from "@/components/ui/switch";
 import { CATEGORY_META, useInbox } from "@/lib/parent-note-store";
 
@@ -124,7 +125,14 @@ function VoiceResult() {
             <label className="text-sm font-semibold text-foreground">
               📝 일지 내용
             </label>
-            <Pencil className="w-4 h-4 text-muted-foreground" />
+            <button
+              type="button"
+              onClick={showPreparing}
+              aria-label="일지 본문 편집"
+              className="p-1 -m-1 text-muted-foreground"
+            >
+              <Pencil className="w-4 h-4" />
+            </button>
           </div>
           <textarea
             value={journal}
@@ -227,7 +235,7 @@ function VoiceResult() {
         <div className="mt-4 flex items-center gap-2">
           <button
             type="button"
-            onClick={() => toast("임시저장 되었어요")}
+            onClick={showPreparing}
             className="px-4 py-3 rounded-2xl border border-border text-sm font-medium text-foreground hover:bg-warm/50 transition-colors"
           >
             임시저장

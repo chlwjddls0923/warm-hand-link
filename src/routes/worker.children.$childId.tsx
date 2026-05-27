@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, MoreHorizontal, ChevronRight, Mic } from "lucide-react";
-import { toast } from "sonner";
+import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/worker/children/$childId")({
   head: () => ({
@@ -122,6 +122,7 @@ function ChildDetail() {
           </h1>
           <button
             type="button"
+            onClick={showPreparing}
             aria-label="더보기"
             className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-[var(--shadow-soft)]"
           >
@@ -153,7 +154,7 @@ function ChildDetail() {
           {/* Recent journal */}
           <button
             type="button"
-            onClick={() => toast("일지 상세 화면 — 준비 중")}
+            onClick={() => showPreparing()}
             className="rounded-2xl bg-card border border-border p-3 shadow-[var(--shadow-card)] flex items-center gap-3 text-left active:scale-[0.99]"
           >
             <div className="flex-1 min-w-0">
@@ -185,7 +186,7 @@ function ChildDetail() {
               <div className="text-[13px] font-semibold text-foreground">📚 이전 일지</div>
               <button
                 type="button"
-                onClick={() => toast("전체 일지 화면 — 준비 중")}
+                onClick={() => showPreparing()}
                 className="text-[13px] text-primary font-semibold"
               >
                 전체 보기 →
@@ -196,7 +197,7 @@ function ChildDetail() {
                 <li key={j.date}>
                   <button
                     type="button"
-                    onClick={() => toast("일지 상세 화면 — 준비 중")}
+                    onClick={() => showPreparing()}
                     className="w-full flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] text-left active:scale-[0.99]"
                   >
                     <div className="flex-1 min-w-0">

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Mic, Video, ListChecks, ChevronLeft, ChevronRight } from "lucide-react";
-import { toast } from "sonner";
+import { showPreparing } from "@/lib/preparing-toast";
 import { useState } from "react";
 import {
   Select,
@@ -43,9 +43,7 @@ function NewJournal() {
     if (type === "voice") {
       navigate({ to: "/worker/journals/new/voice" });
     } else {
-      toast("준비 중입니다", {
-        description: "곧 이용하실 수 있어요.",
-      });
+      showPreparing();
     }
   };
 
@@ -73,7 +71,13 @@ function NewJournal() {
           </h2>
           <div className="mt-2">
 
-            <Select value={selectedChild} onValueChange={setSelectedChild}>
+            <Select
+              value={selectedChild}
+              onValueChange={(v) => {
+                if (v !== selectedChild) showPreparing();
+                setSelectedChild(v);
+              }}
+            >
               <SelectTrigger className="w-full h-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] px-4 text-[16px] focus:ring-1 focus:ring-primary">
                 <SelectValue placeholder="아동을 선택하세요">
                   {selected.name} 만 {selected.age}세
