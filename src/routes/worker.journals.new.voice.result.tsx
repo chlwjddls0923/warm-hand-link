@@ -125,7 +125,14 @@ function VoiceResult() {
             <label className="text-sm font-semibold text-foreground">
               📝 일지 내용
             </label>
-            <Pencil className="w-4 h-4 text-muted-foreground" />
+            <button
+              type="button"
+              onClick={showPreparing}
+              aria-label="일지 본문 편집"
+              className="p-1 -m-1 text-muted-foreground"
+            >
+              <Pencil className="w-4 h-4" />
+            </button>
           </div>
           <textarea
             value={journal}
