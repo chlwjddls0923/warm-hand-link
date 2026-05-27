@@ -19,6 +19,7 @@ import { Route as ParentPoliciesIdRouteImport } from './routes/parent.policies.$
 import { Route as ParentNoteNewRouteImport } from './routes/parent.note.new'
 import { Route as WorkerJournalsNewIndexRouteImport } from './routes/worker.journals.new.index'
 import { Route as WorkerJournalsNewVoiceRouteImport } from './routes/worker.journals.new.voice'
+import { Route as ParentPoliciesIdCheckRouteImport } from './routes/parent.policies.$id.check'
 import { Route as WorkerJournalsNewVoiceIndexRouteImport } from './routes/worker.journals.new.voice.index'
 import { Route as WorkerJournalsNewVoiceResultRouteImport } from './routes/worker.journals.new.voice.result'
 
@@ -72,6 +73,11 @@ const WorkerJournalsNewVoiceRoute = WorkerJournalsNewVoiceRouteImport.update({
   path: '/worker/journals/new/voice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentPoliciesIdCheckRoute = ParentPoliciesIdCheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => ParentPoliciesIdRoute,
+} as any)
 const WorkerJournalsNewVoiceIndexRoute =
   WorkerJournalsNewVoiceIndexRouteImport.update({
     id: '/',
@@ -89,11 +95,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
-  '/parent/policies/$id': typeof ParentPoliciesIdRoute
+  '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/parent/policies/': typeof ParentPoliciesIndexRoute
   '/worker/journals/': typeof WorkerJournalsIndexRoute
+  '/parent/policies/$id/check': typeof ParentPoliciesIdCheckRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRouteWithChildren
   '/worker/journals/new/': typeof WorkerJournalsNewIndexRoute
   '/worker/journals/new/voice/result': typeof WorkerJournalsNewVoiceResultRoute
@@ -103,11 +110,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
-  '/parent/policies/$id': typeof ParentPoliciesIdRoute
+  '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/parent/policies': typeof ParentPoliciesIndexRoute
   '/worker/journals': typeof WorkerJournalsIndexRoute
+  '/parent/policies/$id/check': typeof ParentPoliciesIdCheckRoute
   '/worker/journals/new': typeof WorkerJournalsNewIndexRoute
   '/worker/journals/new/voice/result': typeof WorkerJournalsNewVoiceResultRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceIndexRoute
@@ -117,11 +125,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
-  '/parent/policies/$id': typeof ParentPoliciesIdRoute
+  '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
   '/parent/report/$quarter': typeof ParentReportQuarterRoute
   '/worker/children/$childId': typeof WorkerChildrenChildIdRoute
   '/parent/policies/': typeof ParentPoliciesIndexRoute
   '/worker/journals/': typeof WorkerJournalsIndexRoute
+  '/parent/policies/$id/check': typeof ParentPoliciesIdCheckRoute
   '/worker/journals/new/voice': typeof WorkerJournalsNewVoiceRouteWithChildren
   '/worker/journals/new/': typeof WorkerJournalsNewIndexRoute
   '/worker/journals/new/voice/result': typeof WorkerJournalsNewVoiceResultRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/worker/children/$childId'
     | '/parent/policies/'
     | '/worker/journals/'
+    | '/parent/policies/$id/check'
     | '/worker/journals/new/voice'
     | '/worker/journals/new/'
     | '/worker/journals/new/voice/result'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/worker/children/$childId'
     | '/parent/policies'
     | '/worker/journals'
+    | '/parent/policies/$id/check'
     | '/worker/journals/new'
     | '/worker/journals/new/voice/result'
     | '/worker/journals/new/voice'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/worker/children/$childId'
     | '/parent/policies/'
     | '/worker/journals/'
+    | '/parent/policies/$id/check'
     | '/worker/journals/new/voice'
     | '/worker/journals/new/'
     | '/worker/journals/new/voice/result'
@@ -175,7 +187,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ParentHomeRoute: typeof ParentHomeRoute
   ParentNoteNewRoute: typeof ParentNoteNewRoute
-  ParentPoliciesIdRoute: typeof ParentPoliciesIdRoute
+  ParentPoliciesIdRoute: typeof ParentPoliciesIdRouteWithChildren
   ParentReportQuarterRoute: typeof ParentReportQuarterRoute
   WorkerChildrenChildIdRoute: typeof WorkerChildrenChildIdRoute
   ParentPoliciesIndexRoute: typeof ParentPoliciesIndexRoute
@@ -256,6 +268,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerJournalsNewVoiceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent/policies/$id/check': {
+      id: '/parent/policies/$id/check'
+      path: '/check'
+      fullPath: '/parent/policies/$id/check'
+      preLoaderRoute: typeof ParentPoliciesIdCheckRouteImport
+      parentRoute: typeof ParentPoliciesIdRoute
+    }
     '/worker/journals/new/voice/': {
       id: '/worker/journals/new/voice/'
       path: '/'
@@ -272,6 +291,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ParentPoliciesIdRouteChildren {
+  ParentPoliciesIdCheckRoute: typeof ParentPoliciesIdCheckRoute
+}
+
+const ParentPoliciesIdRouteChildren: ParentPoliciesIdRouteChildren = {
+  ParentPoliciesIdCheckRoute: ParentPoliciesIdCheckRoute,
+}
+
+const ParentPoliciesIdRouteWithChildren =
+  ParentPoliciesIdRoute._addFileChildren(ParentPoliciesIdRouteChildren)
 
 interface WorkerJournalsNewVoiceRouteChildren {
   WorkerJournalsNewVoiceResultRoute: typeof WorkerJournalsNewVoiceResultRoute
@@ -293,7 +323,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ParentHomeRoute: ParentHomeRoute,
   ParentNoteNewRoute: ParentNoteNewRoute,
-  ParentPoliciesIdRoute: ParentPoliciesIdRoute,
+  ParentPoliciesIdRoute: ParentPoliciesIdRouteWithChildren,
   ParentReportQuarterRoute: ParentReportQuarterRoute,
   WorkerChildrenChildIdRoute: WorkerChildrenChildIdRoute,
   ParentPoliciesIndexRoute: ParentPoliciesIndexRoute,
@@ -304,3 +334,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
