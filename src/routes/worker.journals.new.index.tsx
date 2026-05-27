@@ -42,8 +42,10 @@ function NewJournal() {
   const handleCardClick = (type: "voice" | "video" | "checklist") => {
     if (type === "voice") {
       navigate({ to: "/worker/journals/new/voice" });
+    } else if (type === "video") {
+      showPreparing("영상으로 기록");
     } else {
-      showPreparing();
+      showPreparing("체크리스트로 기록");
     }
   };
 
@@ -74,7 +76,7 @@ function NewJournal() {
             <Select
               value={selectedChild}
               onValueChange={(v) => {
-                if (v !== selectedChild) showPreparing();
+                if (v !== selectedChild) showPreparing("아동 선택");
                 setSelectedChild(v);
               }}
             >

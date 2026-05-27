@@ -127,7 +127,7 @@ function VoiceResult() {
             </label>
             <button
               type="button"
-              onClick={showPreparing}
+              onClick={() => showPreparing("일지 본문 편집")}
               aria-label="일지 본문 편집"
               className="p-1 -m-1 text-muted-foreground"
             >
@@ -235,7 +235,7 @@ function VoiceResult() {
         <div className="mt-4 flex items-center gap-2">
           <button
             type="button"
-            onClick={showPreparing}
+            onClick={() => showPreparing("임시저장")}
             className="px-4 py-3 rounded-2xl border border-border text-sm font-medium text-foreground hover:bg-warm/50 transition-colors"
           >
             임시저장
