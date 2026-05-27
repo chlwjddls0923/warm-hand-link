@@ -43,9 +43,7 @@ function NewJournal() {
     if (type === "voice") {
       navigate({ to: "/worker/journals/new/voice" });
     } else {
-      toast("준비 중입니다", {
-        description: "곧 이용하실 수 있어요.",
-      });
+      showPreparing();
     }
   };
 
