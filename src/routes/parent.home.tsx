@@ -305,7 +305,7 @@ function ParentHome() {
             label="역할 전환"
             onClick={() => navigate({ to: "/" })}
           />
-          <TabItem icon={<BarChart3 className="w-5 h-5" />} label="리포트" onClick={() => showPreparing("리포트")} />
+          <TabItem icon={<ClipboardList className="w-5 h-5" />} label="정책" onClick={() => navigate({ to: "/parent/policies" })} />
           <TabItem icon={<Settings className="w-5 h-5" />} label="설정" onClick={() => showPreparing("설정")} />
         </nav>
       </main>
