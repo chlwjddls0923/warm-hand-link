@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ParentHomeRouteImport } from './routes/parent.home'
@@ -25,6 +26,11 @@ import { Route as WorkerJournalsNewVoiceIndexRouteImport } from './routes/worker
 import { Route as WorkerJournalsNewVoiceResultRouteImport } from './routes/worker.journals.new.voice.result'
 import { Route as ParentPoliciesIdCheckResultRouteImport } from './routes/parent.policies.$id.check.result'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -107,6 +113,7 @@ const ParentPoliciesIdCheckResultRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
   '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
@@ -124,6 +131,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
   '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/parent/home': typeof ParentHomeRoute
   '/parent/note/new': typeof ParentNoteNewRoute
   '/parent/policies/$id': typeof ParentPoliciesIdRouteWithChildren
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
+    | '/signup'
     | '/parent/home'
     | '/parent/note/new'
     | '/parent/policies/$id'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/signup'
     | '/parent/home'
     | '/parent/note/new'
     | '/parent/policies/$id'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/login'
+    | '/signup'
     | '/parent/home'
     | '/parent/note/new'
     | '/parent/policies/$id'
@@ -211,6 +223,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
   ParentHomeRoute: typeof ParentHomeRoute
   ParentNoteNewRoute: typeof ParentNoteNewRoute
   ParentPoliciesIdRoute: typeof ParentPoliciesIdRouteWithChildren
@@ -224,6 +237,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -375,6 +395,7 @@ const WorkerJournalsNewVoiceRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
   ParentHomeRoute: ParentHomeRoute,
   ParentNoteNewRoute: ParentNoteNewRoute,
   ParentPoliciesIdRoute: ParentPoliciesIdRouteWithChildren,
