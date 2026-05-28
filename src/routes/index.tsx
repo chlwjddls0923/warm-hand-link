@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { HeartHandshake, Users, Baby, ArrowRight, ShieldCheck } from "lucide-react";
+import { HeartHandshake, Users, Baby, ArrowRight, ShieldCheck, LogIn } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,13 +26,23 @@ function Home() {
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/40 flex justify-center font-sans">
       <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-6 pb-6">
         {/* Brand */}
-        <header className="flex items-center gap-2 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-[var(--shadow-soft)]">
-            <HeartHandshake className="w-5 h-5 text-primary-foreground" strokeWidth={2.4} />
+        <header className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-[var(--shadow-soft)]">
+              <HeartHandshake className="w-5 h-5 text-primary-foreground" strokeWidth={2.4} />
+            </div>
+            <span className="text-lg font-semibold tracking-tight text-foreground">
+              다온케어
+            </span>
           </div>
-          <span className="text-lg font-semibold tracking-tight text-foreground">
-            다온케어
-          </span>
+          <button
+            type="button"
+            onClick={() => navigate({ to: "/login" })}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium text-primary hover:bg-primary-soft/60 transition-colors"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            로그인
+          </button>
         </header>
 
         {/* Hero */}
@@ -81,7 +91,10 @@ function Home() {
         <footer className="mt-auto pt-6 text-center">
           <p className="text-sm text-muted-foreground">
             이미 계정이 있으신가요?{" "}
-            <button className="text-primary font-semibold underline-offset-4 hover:underline">
+            <button
+              onClick={() => navigate({ to: "/login" })}
+              className="text-primary font-semibold underline-offset-4 hover:underline"
+            >
               로그인
             </button>
           </p>
