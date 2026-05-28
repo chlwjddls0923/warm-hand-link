@@ -26,13 +26,23 @@ function Home() {
     <div className="min-h-screen w-full bg-gradient-to-b from-warm via-background to-primary-soft/40 flex justify-center font-sans">
       <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-6 pb-6">
         {/* Brand */}
-        <header className="flex items-center gap-2 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-[var(--shadow-soft)]">
-            <HeartHandshake className="w-5 h-5 text-primary-foreground" strokeWidth={2.4} />
+        <header className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-[var(--shadow-soft)]">
+              <HeartHandshake className="w-5 h-5 text-primary-foreground" strokeWidth={2.4} />
+            </div>
+            <span className="text-lg font-semibold tracking-tight text-foreground">
+              다온케어
+            </span>
           </div>
-          <span className="text-lg font-semibold tracking-tight text-foreground">
-            다온케어
-          </span>
+          <button
+            type="button"
+            onClick={() => navigate({ to: "/login" })}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium text-primary hover:bg-primary-soft/60 transition-colors"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            로그인
+          </button>
         </header>
 
         {/* Hero */}
