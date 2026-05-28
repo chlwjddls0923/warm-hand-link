@@ -248,6 +248,12 @@ function VoiceResult() {
             저장
           </button>
         </div>
+        {/* Save guide */}
+        <p className="mt-2 text-center text-sm text-muted-foreground leading-relaxed">
+          💡 임시저장은 나중에 이어서 작성할 수 있어요.
+          <br />
+          저장 시 보호자에게 전달돼요.
+        </p>
       </main>
     </div>
   );
