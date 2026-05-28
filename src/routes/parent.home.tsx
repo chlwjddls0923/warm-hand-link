@@ -4,6 +4,7 @@ import {
   Home,
   BookOpen,
   ClipboardList,
+  FileText,
   Settings,
   ArrowRight,
   ArrowLeft,
@@ -140,7 +141,8 @@ function ParentHome() {
             </button>
           </section>
 
-          {/* Featured policy */}
+          {/* ⏸ 묶음 D 보류 (교수님 피드백 2025-05-27) — 복원 시 주석 해제 */}
+          {/* Featured policy
           {(() => {
             const featured = getPolicy(FEATURED_POLICY_ID);
             if (!featured) return null;
@@ -196,6 +198,7 @@ function ParentHome() {
               </section>
             );
           })()}
+          */}
 
           {/* Quarterly report — HERO */}
           <section className="rounded-3xl bg-gradient-to-br from-primary via-primary to-primary/85 text-primary-foreground p-5 shadow-[var(--shadow-card)] relative overflow-hidden">
@@ -305,7 +308,10 @@ function ParentHome() {
             label="역할 전환"
             onClick={() => navigate({ to: "/" })}
           />
+          {/* ⏸ 묶음 D 보류 (교수님 피드백 2025-05-27) — 복원 시 주석 해제
           <TabItem icon={<ClipboardList className="w-5 h-5" />} label="정책" onClick={() => navigate({ to: "/parent/policies" })} />
+          */}
+          <TabItem icon={<FileText className="w-5 h-5" />} label="리포트" onClick={() => showPreparing("리포트")} />
           <TabItem icon={<Settings className="w-5 h-5" />} label="설정" onClick={() => showPreparing("설정")} />
         </nav>
       </main>
