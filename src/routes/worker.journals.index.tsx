@@ -236,7 +236,7 @@ function WorkerJournals() {
             <TabItem
               icon={<Home className="w-5 h-5" />}
               label="홈"
-              onClick={() => navigate({ to: "/" })}
+              onClick={() => navigate({ to: "/home" })}
             />
             <TabItem icon={<Bell className="w-5 h-5" />} label="알림" onClick={() => showPreparing("알림")} />
             <TabItem icon={<Settings className="w-5 h-5" />} label="설정" onClick={() => showPreparing("설정")} />

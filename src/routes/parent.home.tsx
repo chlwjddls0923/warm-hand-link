@@ -306,7 +306,7 @@ function ParentHome() {
           <TabItem
             icon={<ArrowLeftRight className="w-5 h-5" />}
             label="역할 전환"
-            onClick={() => navigate({ to: "/" })}
+            onClick={() => navigate({ to: "/home" })}
           />
           {/* ⏸ 묶음 D 보류 (교수님 피드백 2025-05-27) — 복원 시 주석 해제
           <TabItem icon={<ClipboardList className="w-5 h-5" />} label="정책" onClick={() => navigate({ to: "/parent/policies" })} />

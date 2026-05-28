@@ -57,7 +57,7 @@ function SignupPage() {
   const handleSubmit = () => {
     if (!isValid) return;
     toast.success("회원가입이 완료되었어요 🌿");
-    navigate({ to: "/" });
+    navigate({ to: "/home" });
   };
 
   return (
@@ -66,7 +66,7 @@ function SignupPage() {
         {/* Back */}
         <button
           type="button"
-          onClick={() => navigate({ to: "/login" })}
+          onClick={() => navigate({ to: "/" })}
           className="self-start p-2 -ml-2 rounded-xl hover:bg-warm/50 transition-colors"
           aria-label="뒤로가기"
         >
