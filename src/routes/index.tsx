@@ -91,7 +91,10 @@ function Home() {
         <footer className="mt-auto pt-6 text-center">
           <p className="text-sm text-muted-foreground">
             이미 계정이 있으신가요?{" "}
-            <button className="text-primary font-semibold underline-offset-4 hover:underline">
+            <button
+              onClick={() => navigate({ to: "/login" })}
+              className="text-primary font-semibold underline-offset-4 hover:underline"
+            >
               로그인
             </button>
           </p>
