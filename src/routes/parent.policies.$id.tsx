@@ -82,7 +82,8 @@ function PolicyDetail() {
             </p>
           </section>
 
-          {/* Eligibility check CTA */}
+          {/* ⏸ 묶음 E 보류 (교수님 피드백 2025-05-27) — 복원 시 주석 해제 */}
+          {/* Eligibility check CTA
           <Link
             to="/parent/policies/$id/check"
             params={{ id: policy.id }}
@@ -97,6 +98,7 @@ function PolicyDetail() {
             </div>
             <ArrowRight className="w-5 h-5 shrink-0" />
           </Link>
+          */}
 
           <Section title="📋 지원 대상">
             <ul className="space-y-1.5">
