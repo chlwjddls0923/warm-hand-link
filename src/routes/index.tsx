@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { HeartHandshake, Users, Baby, ArrowRight, ShieldCheck } from "lucide-react";
+import { HeartHandshake, Users, Baby, ArrowRight, ShieldCheck, LogIn } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
