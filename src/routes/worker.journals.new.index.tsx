@@ -17,6 +17,9 @@ export const Route = createFileRoute("/worker/journals/new/")({
       { name: "description", content: "아동의 새 일지를 작성해보세요." },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    childId: typeof search.childId === "string" ? search.childId : undefined,
+  }),
   component: NewJournal,
 });
 
