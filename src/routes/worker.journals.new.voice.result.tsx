@@ -188,6 +188,30 @@ function VoiceResult() {
         </div>
 
 
+        {/* Parent note mini card — 저장 전 보호자 메모 인지 흐름 */}
+        {parentNote && (
+          <div className="mt-4 rounded-xl bg-primary-soft/40 border border-primary/20 p-3">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-base">📬</span>
+              <span className="text-[12px] font-semibold text-foreground flex-1">
+                오늘 어머님이 전한 한 줄
+              </span>
+              <span className="text-[10px] text-muted-foreground">
+                {parentNote.time}
+              </span>
+            </div>
+            <p className="text-[13px] text-foreground leading-relaxed">
+              {parentNote.content}
+            </p>
+            <div className="mt-1.5">
+              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-card border border-border text-foreground">
+                {CATEGORY_META[parentNote.category].icon}{" "}
+                {CATEGORY_META[parentNote.category].label}
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* Parent share toggle */}
         <div className="mt-4 rounded-2xl bg-primary-soft/30 border border-primary/20 px-4 py-3">
           <div className="flex items-center justify-between">
@@ -242,35 +266,25 @@ function VoiceResult() {
           </button>
         </div>
         {/* Save guide */}
-        <p className="mt-2 text-center text-sm text-muted-foreground leading-relaxed">
-          💡 임시저장은 나중에 이어서 작성할 수 있어요.
-          <br />
-          저장 시 보호자에게 전달돼요.
-        </p>
-
-        {/* Parent note mini card — moved to bottom so 보호자 공개 토글/저장이 먼저 노출 */}
-        {parentNote && (
-          <div className="mt-5 rounded-xl bg-primary-soft/40 border border-primary/20 p-3">
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-base">📬</span>
-              <span className="text-[12px] font-semibold text-foreground flex-1">
-                오늘 어머님이 전한 한 줄
-              </span>
-              <span className="text-[10px] text-muted-foreground">
-                {parentNote.time}
-              </span>
-            </div>
-            <p className="text-[13px] text-foreground leading-relaxed">
-              {parentNote.content}
-            </p>
-            <div className="mt-1.5">
-              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-card border border-border text-foreground">
-                {CATEGORY_META[parentNote.category].icon}{" "}
-                {CATEGORY_META[parentNote.category].label}
-              </span>
-            </div>
-          </div>
+        {!saved && (
+          <p className="mt-2 text-center text-sm text-muted-foreground leading-relaxed">
+            💡 임시저장은 나중에 이어서 작성할 수 있어요.
+            <br />
+            저장 시 보호자에게 전달돼요.
+          </p>
         )}
+
+        {/* Post-save navigation */}
+        {saved && (
+          <button
+            type="button"
+            onClick={() => navigate({ to: "/worker/journals" })}
+            className="mt-3 w-full px-4 py-3 rounded-2xl bg-card border border-border text-sm font-semibold text-foreground hover:bg-warm/50 transition-colors active:scale-[0.99]"
+          >
+            일지 목록으로 돌아가기
+          </button>
+        )}
+
 
       </main>
     </div>
