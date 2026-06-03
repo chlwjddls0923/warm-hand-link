@@ -64,13 +64,14 @@ function VoiceResult() {
       <main className="w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm flex flex-col px-5 pt-5 pb-28">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <Link
-            to="/worker/journals/new/voice"
+          <button
+            type="button"
+            onClick={handleBack}
             className="inline-flex items-center justify-center w-8 h-8 -ml-1 text-muted-foreground"
             aria-label="뒤로가기"
           >
             <ChevronLeft className="w-5 h-5" />
-          </Link>
+          </button>
           <h1 className="text-[15px] font-semibold text-foreground">
             AI가 정리한 일지
           </h1>
