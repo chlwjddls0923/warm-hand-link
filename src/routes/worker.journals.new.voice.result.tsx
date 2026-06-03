@@ -206,6 +206,8 @@ function VoiceResult() {
               </p>
             </div>
           )}
+        </div>
+
         {/* Actions */}
         <div className="mt-4 flex items-center gap-2">
           <button
