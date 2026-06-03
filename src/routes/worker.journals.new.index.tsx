@@ -55,51 +55,77 @@ function NewJournal() {
       <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-6 pb-6">
         {/* Header */}
         <header className="flex items-center gap-2">
-          <Link
-            to="/worker/journals"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-muted transition-colors"
-            aria-label="일지 목록으로 돌아가기"
-          >
-            <ChevronLeft className="w-5 h-5 text-muted-foreground" />
-          </Link>
+          {step === 1 ? (
+            <Link
+              to="/worker/journals"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-muted transition-colors"
+              aria-label="일지 목록으로 돌아가기"
+            >
+              <ChevronLeft className="w-5 h-5 text-muted-foreground" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-muted transition-colors"
+              aria-label="이전 단계"
+            >
+              <ChevronLeft className="w-5 h-5 text-muted-foreground" />
+            </button>
+          )}
           <h1 className="text-[22px] font-bold text-foreground tracking-tight">
             새 일지 작성
           </h1>
+          <span className="ml-auto text-xs text-muted-foreground">{step}/2</span>
         </header>
 
-        {/* Section: 아동 선택 */}
-        <section className="mt-4">
-          <h2 className="text-[17px] font-semibold text-foreground">
-            어떤 아동의 일지인가요?
-          </h2>
-          <div className="mt-2">
+        {step === 1 && (
+          <section className="mt-4">
+            <h2 className="text-[17px] font-semibold text-foreground">
+              어떤 아동의 일지인가요?
+            </h2>
+            <div className="mt-2">
+              <Select
+                value={selectedChild}
+                onValueChange={(v) => setSelectedChild(v)}
+              >
+                <SelectTrigger className="w-full h-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] px-4 text-[16px] focus:ring-1 focus:ring-primary">
+                  <SelectValue placeholder="아동을 선택하세요">
+                    {selected.name} 만 {selected.age}세
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent className="rounded-2xl">
+                  {CHILDREN.map((c) => (
+                    <SelectItem
+                      key={c.id}
+                      value={c.id}
+                      className="text-[16px] py-2.5 px-3 rounded-xl"
+                    >
+                      {c.name} 만 {c.age}세
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            <Select
-              value={selectedChild}
-              onValueChange={(v) => {
-                if (v !== selectedChild) showPreparing("아동 선택");
-                setSelectedChild(v);
-              }}
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="mt-6 w-full h-12 rounded-2xl bg-primary text-primary-foreground text-[16px] font-semibold shadow-[var(--shadow-soft)] active:scale-[0.99] transition"
             >
-              <SelectTrigger className="w-full h-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-soft)] px-4 text-[16px] focus:ring-1 focus:ring-primary">
-                <SelectValue placeholder="아동을 선택하세요">
-                  {selected.name} 만 {selected.age}세
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent className="rounded-2xl">
-                {CHILDREN.map((c) => (
-                  <SelectItem
-                    key={c.id}
-                    value={c.id}
-                    className="text-[16px] py-2.5 px-3 rounded-xl"
-                  >
-                    {c.name} 만 {c.age}세
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              다음
+            </button>
+          </section>
+        )}
+
+        {step === 2 && (
+          <div className="mt-4 rounded-2xl bg-warm/60 border border-border/60 px-4 py-3 flex items-center justify-between">
+            <span className="text-sm text-muted-foreground">선택한 아동</span>
+            <span className="text-sm font-semibold text-foreground">
+              {selected.name} · 만 {selected.age}세
+            </span>
           </div>
-        </section>
+        )}
 
         {/* Section: 기록 방식 선택 */}
         <section className="mt-4">
