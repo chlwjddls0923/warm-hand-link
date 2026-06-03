@@ -17,6 +17,9 @@ export const Route = createFileRoute("/worker/journals/new/")({
       { name: "description", content: "아동의 새 일지를 작성해보세요." },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    childId: typeof search.childId === "string" ? search.childId : undefined,
+  }),
   component: NewJournal,
 });
 
@@ -35,8 +38,15 @@ const CHILDREN: ChildOption[] = [
 
 function NewJournal() {
   const navigate = useNavigate();
-  const [selectedChild, setSelectedChild] = useState<string>("minjun");
-  const [step, setStep] = useState<1 | 2>(1);
+  const { childId: childIdFromQuery } = Route.useSearch();
+  const presetChild = childIdFromQuery
+    ? CHILDREN.find((c) => c.id === childIdFromQuery)
+    : undefined;
+  const skipChildStep = Boolean(presetChild);
+  const [selectedChild, setSelectedChild] = useState<string>(
+    presetChild?.id ?? "minjun",
+  );
+  const [step, setStep] = useState<1 | 2>(skipChildStep ? 2 : 1);
 
   const selected = CHILDREN.find((c) => c.id === selectedChild)!;
 
@@ -55,11 +65,12 @@ function NewJournal() {
       <main className="relative w-full max-w-[420px] min-h-screen bg-background/60 backdrop-blur-sm shadow-[var(--shadow-card)] flex flex-col px-6 pt-6 pb-6">
         {/* Header */}
         <header className="flex items-center gap-2">
-          {step === 1 ? (
+          {step === 1 || skipChildStep ? (
             <Link
-              to="/worker/journals"
+              to={skipChildStep ? "/worker/children/$childId" : "/worker/journals"}
+              params={skipChildStep ? { childId: selected.id } : undefined}
               className="inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-muted transition-colors"
-              aria-label="일지 목록으로 돌아가기"
+              aria-label="뒤로가기"
             >
               <ChevronLeft className="w-5 h-5 text-muted-foreground" />
             </Link>
@@ -76,7 +87,9 @@ function NewJournal() {
           <h1 className="text-[22px] font-bold text-foreground tracking-tight">
             새 일지 작성
           </h1>
-          <span className="ml-auto text-xs text-muted-foreground">{step}/2</span>
+          {!skipChildStep && (
+            <span className="ml-auto text-xs text-muted-foreground">{step}/2</span>
+          )}
         </header>
 
         {step === 1 && (
