@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
