@@ -34,6 +34,7 @@ const DEFAULT_EMERGENCY = "발작 시 측위 자세 유지, 보호자에게 즉�
 const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에서 20분 집중! 또래와 손도 잡았어요 🌱`;
 
 function VoiceResult() {
+  const navigate = useNavigate();
   const [journal, setJournal] = useState(DEFAULT_JOURNAL);
   const [medication, setMedication] = useState(DEFAULT_MEDICATION);
   const [notes, setNotes] = useState(DEFAULT_NOTES);
@@ -42,6 +43,14 @@ function VoiceResult() {
   const [saved, setSaved] = useState(false);
   const inbox = useInbox();
   const parentNote = inbox.find((n) => n.childId === "minjun");
+
+  const handleBack = () => {
+    if (saved) {
+      navigate({ to: "/worker/journals" });
+    } else {
+      navigate({ to: "/worker/journals/new/voice" });
+    }
+  };
 
   const handleSave = () => {
     toast.success(
