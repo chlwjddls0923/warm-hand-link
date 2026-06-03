@@ -20,7 +20,6 @@ const CATEGORIES: NoteCategory[] = ["condition", "medication", "notice"];
 const MAX_LEN = 200;
 
 function ParentNoteNew() {
-  const navigate = useNavigate();
   const existing = useMyNote();
   const [category, setCategory] = useState<NoteCategory>(
     existing?.category ?? "condition",
