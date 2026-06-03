@@ -36,6 +36,7 @@ const CHILDREN: ChildOption[] = [
 function NewJournal() {
   const navigate = useNavigate();
   const [selectedChild, setSelectedChild] = useState<string>("minjun");
+  const [step, setStep] = useState<1 | 2>(1);
 
   const selected = CHILDREN.find((c) => c.id === selectedChild)!;
 
