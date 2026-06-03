@@ -34,12 +34,12 @@ const DEFAULT_EMERGENCY = "발작 시 측위 자세 유지, 보호자에게 즉�
 const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에서 20분 집중! 또래와 손도 잡았어요 🌱`;
 
 function VoiceResult() {
-  const navigate = useNavigate();
   const [journal, setJournal] = useState(DEFAULT_JOURNAL);
   const [medication, setMedication] = useState(DEFAULT_MEDICATION);
   const [notes, setNotes] = useState(DEFAULT_NOTES);
   const [emergency, setEmergency] = useState(DEFAULT_EMERGENCY);
   const [isPublic, setIsPublic] = useState(false);
+  const [saved, setSaved] = useState(false);
   const inbox = useInbox();
   const parentNote = inbox.find((n) => n.childId === "minjun");
 
@@ -47,9 +47,7 @@ function VoiceResult() {
     toast.success(
       isPublic ? "저장 완료! 보호자에게 전달되었어요" : "저장 완료!"
     );
-    setTimeout(() => {
-      navigate({ to: "/worker/journals" });
-    }, 1500);
+    setSaved(true);
   };
 
   return (
