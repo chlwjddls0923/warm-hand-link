@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, MoreHorizontal, ChevronRight, Mic } from "lucide-react";
+import { ArrowLeft, MoreHorizontal, ChevronRight } from "lucide-react";
 import { showPreparing } from "@/lib/preparing-toast";
 
 export const Route = createFileRoute("/worker/children/$childId")({
