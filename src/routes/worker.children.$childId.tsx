@@ -226,7 +226,6 @@ function ChildDetail() {
             }
             className="w-full h-14 rounded-2xl bg-primary text-primary-foreground font-semibold text-[16px] shadow-[var(--shadow-soft)] flex items-center justify-center gap-2 active:scale-[0.99]"
           >
-            <Mic className="w-5 h-5" />
             {child.name}이의 새 일지 작성
           </button>
         </div>
