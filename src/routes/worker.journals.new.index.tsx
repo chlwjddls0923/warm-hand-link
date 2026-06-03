@@ -38,10 +38,15 @@ const CHILDREN: ChildOption[] = [
 
 function NewJournal() {
   const navigate = useNavigate();
-  const [selectedChild, setSelectedChild] = useState<string>("minjun");
-  const [step, setStep] = useState<1 | 2>(1);
-
-  const selected = CHILDREN.find((c) => c.id === selectedChild)!;
+  const { childId: childIdFromQuery } = Route.useSearch();
+  const presetChild = childIdFromQuery
+    ? CHILDREN.find((c) => c.id === childIdFromQuery)
+    : undefined;
+  const skipChildStep = Boolean(presetChild);
+  const [selectedChild, setSelectedChild] = useState<string>(
+    presetChild?.id ?? "minjun",
+  );
+  const [step, setStep] = useState<1 | 2>(skipChildStep ? 2 : 1);
 
   const handleCardClick = (type: "voice" | "video" | "checklist") => {
     if (type === "voice") {
