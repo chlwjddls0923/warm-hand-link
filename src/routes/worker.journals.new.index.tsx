@@ -48,6 +48,8 @@ function NewJournal() {
   );
   const [step, setStep] = useState<1 | 2>(skipChildStep ? 2 : 1);
 
+  const selected = CHILDREN.find((c) => c.id === selectedChild)!;
+
   const handleCardClick = (type: "voice" | "video" | "checklist") => {
     if (type === "voice") {
       navigate({ to: "/worker/journals/new/voice" });
