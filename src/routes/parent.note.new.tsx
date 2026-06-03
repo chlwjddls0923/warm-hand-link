@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -20,20 +20,20 @@ const CATEGORIES: NoteCategory[] = ["condition", "medication", "notice"];
 const MAX_LEN = 200;
 
 function ParentNoteNew() {
-  const navigate = useNavigate();
   const existing = useMyNote();
   const [category, setCategory] = useState<NoteCategory>(
     existing?.category ?? "condition",
   );
   const [text, setText] = useState(existing?.content ?? "");
+  const [sent, setSent] = useState(false);
 
-  const canSend = text.trim().length > 0;
+  const canSend = text.trim().length > 0 && !sent;
 
   const handleSend = () => {
     if (!canSend) return;
     saveMyNote(category, text.trim());
     toast.success("선생님께 전달되었어요 🌿");
-    setTimeout(() => navigate({ to: "/parent/home" }), 300);
+    setSent(true);
   };
 
   return (
@@ -127,7 +127,7 @@ function ParentNoteNew() {
             disabled={!canSend}
             className="w-full h-14 rounded-2xl bg-primary text-primary-foreground text-[16px] font-semibold shadow-[var(--shadow-soft)] disabled:opacity-50 active:scale-[0.99] transition"
           >
-            전송하기
+            {sent ? "✓ 전송 완료" : "전송하기"}
           </button>
         </div>
       </main>

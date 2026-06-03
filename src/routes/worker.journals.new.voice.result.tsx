@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, Mic, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -34,12 +34,12 @@ const DEFAULT_EMERGENCY = "발작 시 측위 자세 유지, 보호자에게 즉�
 const PARENT_PREVIEW = `[다온케어] 오늘 이민준이는 미술 활동에서 20분 집중! 또래와 손도 잡았어요 🌱`;
 
 function VoiceResult() {
-  const navigate = useNavigate();
   const [journal, setJournal] = useState(DEFAULT_JOURNAL);
   const [medication, setMedication] = useState(DEFAULT_MEDICATION);
   const [notes, setNotes] = useState(DEFAULT_NOTES);
   const [emergency, setEmergency] = useState(DEFAULT_EMERGENCY);
   const [isPublic, setIsPublic] = useState(false);
+  const [saved, setSaved] = useState(false);
   const inbox = useInbox();
   const parentNote = inbox.find((n) => n.childId === "minjun");
 
@@ -47,9 +47,7 @@ function VoiceResult() {
     toast.success(
       isPublic ? "저장 완료! 보호자에게 전달되었어요" : "저장 완료!"
     );
-    setTimeout(() => {
-      navigate({ to: "/worker/journals" });
-    }, 1500);
+    setSaved(true);
   };
 
   return (
@@ -94,29 +92,8 @@ function VoiceResult() {
           </div>
         </div>
 
-        {/* Parent note mini card */}
-        {parentNote && (
-          <div className="mt-3 rounded-xl bg-primary-soft/40 border border-primary/20 p-3">
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-base">📬</span>
-              <span className="text-[12px] font-semibold text-foreground flex-1">
-                오늘 어머님이 전한 한 줄
-              </span>
-              <span className="text-[10px] text-muted-foreground">
-                {parentNote.time}
-              </span>
-            </div>
-            <p className="text-[13px] text-foreground leading-relaxed">
-              {parentNote.content}
-            </p>
-            <div className="mt-1.5">
-              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-card border border-border text-foreground">
-                {CATEGORY_META[parentNote.category].icon}{" "}
-                {CATEGORY_META[parentNote.category].label}
-              </span>
-            </div>
-          </div>
-        )}
+
+
 
         {/* Journal content */}
         <div className="mt-4">
@@ -236,16 +213,22 @@ function VoiceResult() {
           <button
             type="button"
             onClick={() => showPreparing("임시저장")}
-            className="px-4 py-3 rounded-2xl border border-border text-sm font-medium text-foreground hover:bg-warm/50 transition-colors"
+            disabled={saved}
+            className="px-4 py-3 rounded-2xl border border-border text-sm font-medium text-foreground hover:bg-warm/50 transition-colors disabled:opacity-50"
           >
             임시저장
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="flex-1 px-4 py-3 rounded-2xl bg-primary text-primary-foreground text-sm font-semibold shadow-sm active:scale-[0.99] transition-transform"
+            disabled={saved}
+            className={`flex-1 px-4 py-3 rounded-2xl text-sm font-semibold shadow-sm active:scale-[0.99] transition-transform ${
+              saved
+                ? "bg-primary/30 text-primary-foreground"
+                : "bg-primary text-primary-foreground"
+            }`}
           >
-            저장
+            {saved ? "✓ 저장 완료" : "저장"}
           </button>
         </div>
         {/* Save guide */}
@@ -254,6 +237,31 @@ function VoiceResult() {
           <br />
           저장 시 보호자에게 전달돼요.
         </p>
+
+        {/* Parent note mini card — moved to bottom so 보호자 공개 토글/저장이 먼저 노출 */}
+        {parentNote && (
+          <div className="mt-5 rounded-xl bg-primary-soft/40 border border-primary/20 p-3">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-base">📬</span>
+              <span className="text-[12px] font-semibold text-foreground flex-1">
+                오늘 어머님이 전한 한 줄
+              </span>
+              <span className="text-[10px] text-muted-foreground">
+                {parentNote.time}
+              </span>
+            </div>
+            <p className="text-[13px] text-foreground leading-relaxed">
+              {parentNote.content}
+            </p>
+            <div className="mt-1.5">
+              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-card border border-border text-foreground">
+                {CATEGORY_META[parentNote.category].icon}{" "}
+                {CATEGORY_META[parentNote.category].label}
+              </span>
+            </div>
+          </div>
+        )}
+
       </main>
     </div>
   );
