@@ -128,6 +128,7 @@ function NewJournal() {
         )}
 
         {/* Section: 기록 방식 선택 */}
+        {step === 2 && (
         <section className="mt-4">
           <h2 className="text-[17px] font-semibold text-foreground">
             어떻게 기록하시겠어요?
@@ -167,7 +168,6 @@ function NewJournal() {
               type="button"
               onClick={() => handleCardClick("video")}
               className="group flex items-center gap-3 p-3 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] text-left transition-all active:scale-[0.99] hover:border-primary/40"
-
             >
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
                 <Video className="w-6 h-6" />
@@ -204,6 +204,7 @@ function NewJournal() {
             </button>
           </div>
         </section>
+        )}
       </main>
     </div>
   );
