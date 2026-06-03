@@ -127,7 +127,7 @@ function ParentNoteNew() {
             disabled={!canSend}
             className="w-full h-14 rounded-2xl bg-primary text-primary-foreground text-[16px] font-semibold shadow-[var(--shadow-soft)] disabled:opacity-50 active:scale-[0.99] transition"
           >
-            전송하기
+            {sent ? "✓ 전송 완료" : "전송하기"}
           </button>
         </div>
       </main>
