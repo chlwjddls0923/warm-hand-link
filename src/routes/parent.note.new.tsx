@@ -26,14 +26,15 @@ function ParentNoteNew() {
     existing?.category ?? "condition",
   );
   const [text, setText] = useState(existing?.content ?? "");
+  const [sent, setSent] = useState(false);
 
-  const canSend = text.trim().length > 0;
+  const canSend = text.trim().length > 0 && !sent;
 
   const handleSend = () => {
     if (!canSend) return;
     saveMyNote(category, text.trim());
     toast.success("선생님께 전달되었어요 🌿");
-    setTimeout(() => navigate({ to: "/parent/home" }), 300);
+    setSent(true);
   };
 
   return (
